@@ -1,8 +1,8 @@
 CM SDK supports multiple mean for user authentication. Application can use any of them, if it is supported by particular process or transaction. Currently, there are 3 types of user authentication:
 
 * [PIN](#Pin) - authentication with PIN (or password)
-* Confirm - confirmation without user authentication
-* Fingerprint - authentication with user fingerprint
+* [Confirm](#Confi) - confirmation without user authentication
+* [Fingerprint](#Fingerpr) - authentication with user fingerprint
 
 In CM SDK different kind of authentication are abstracted by Authentication interface (resp. protocol). Methods that require user authentication will need instance of any Authentication subclass as one of input parameters. If method require specific type of user authentication, parameter is of corresponding type.
 
@@ -51,7 +51,7 @@ let userAuth: CSMAuthentication = CSMPinAuthentication.instance(forPin: pinData)
 let userAuth: CSMAuthentication = CSMPinAuthentication(pin: pinData)
 ```
 
-### Authentication by confirmation
+### <a name="confi">Authentication by confirmation</a>
 
 Confirmation is not really a authentication. It represents user confirmation without authenticating himself. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
 
@@ -76,7 +76,7 @@ let userAuth: CSMAuthentication = CSMConfirmAuthentication.instance
 let userAuth: CSMAuthentication = CSMConfirmAuthentication()
 ```
 
-### Authentication with fingerprint
+### <a name="fingerpr">Authentication with fingerprint</a>
 
 Latest version of operating systems support also fingerprint authentication. At least one of user's fingerprints has to be enrolled in device. Applications can authenticate user using enrolled fingers.
 
