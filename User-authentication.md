@@ -56,7 +56,7 @@ Confirmation is not really a authentication. It represents user confirmation wit
 
 To create ConfirmAuthentication instance no data from application are required.
 
-_ Android: _
+_Android:_
 ```java
 CMAuthentication userAuth = CMConfirmAuthentication.instance;
 //or
