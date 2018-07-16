@@ -51,7 +51,7 @@ let userAuth: CSMAuthentication = CSMPinAuthentication.instance(forPin: pinData)
 let userAuth: CSMAuthentication = CSMPinAuthentication(pin: pinData)
 ```
 
-### <a name="confi">Authentication by confirmation</a>
+### <a name="Confi">Authentication by confirmation</a>
 
 Confirmation is not really a authentication. It represents user confirmation without authenticating himself. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
 
@@ -76,7 +76,7 @@ let userAuth: CSMAuthentication = CSMConfirmAuthentication.instance
 let userAuth: CSMAuthentication = CSMConfirmAuthentication()
 ```
 
-### <a name="fingerpr">Authentication with fingerprint</a>
+### <a name="Fingerpr">Authentication with fingerprint</a>
 
 Latest version of operating systems support also fingerprint authentication. At least one of user's fingerprints has to be enrolled in device. Applications can authenticate user using enrolled fingers.
 
