@@ -2,7 +2,7 @@
 
 In order to work properly, CM SDK have to be initialized by calling init method before calling any other method of CM SDK. It will perform some check and will initialize internal fields for later use.
 
-* Android: `CMSDKCore.init(Context);`
+* Android: `CMSDKCore.init(context);`
 * iOS - objC: `[CASEmobileSDK initSDK:nil];`
 * iOS - Swift: `CASEmobileSDK.initSDK(nil)`
 
@@ -40,7 +40,7 @@ Property's key | Property's description | Property's value data type | Support (
 * Android: 
 ```java
 // file "cm_config.properties" created in assets
-CMSDKCore.init(mContext, "cm_config.properties"); 
+CMSDKCore.init(context, "cm_config.properties"); 
 ```
 * iOS - objC: 
 ```objC
