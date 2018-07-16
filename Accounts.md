@@ -10,7 +10,7 @@ accounts.
 * Android: 
 ```java
 try {
-    CMAccount[] accounts = CMAccountsManager.instance(mContext).getAll();
+    CMAccount[] accounts = CMAccountsManager.instance(context).getAll();
     CMAccount account = accounts[0]
 } catch (CMStorageException e) {
     //handle failure
@@ -42,7 +42,7 @@ Generally in CASE, PIN is used as default method of user authentication. To chan
 * Android: 
 ```java
 CMAccount account = ...;//get account instance
-CMPinChange changePin = account.changePin(mContext);
+CMPinChange changePin = account.changePin(context);
 byte[] oldPin = ...;//derive value from old user pin
 CMPinAuthentication userAuthOld = CMPinAuthentication.instanceForPin(oldPin))
 changePin.step1(userAuthOld, new CMListeners.PinChange.CMStep1Listener() {
