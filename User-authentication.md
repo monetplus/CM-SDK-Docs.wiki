@@ -1,8 +1,8 @@
 CM SDK supports multiple mean for user authentication. Application can use any of them, if it is supported by particular process or transaction. Currently, there are 3 types of user authentication:
 
-    PIN - authentication with PIN (or password)
-    Confirm - confirmation without user authentication
-    Fingerprint - authentication with user fingerprint
+* [PIN](#Pin) - authentication with PIN (or password)
+* Confirm - confirmation without user authentication
+* Fingerprint - authentication with user fingerprint
 
 In CM SDK different kind of authentication are abstracted by Authentication interface (resp. protocol). Methods that require user authentication will need instance of any Authentication subclass as one of input parameters. If method require specific type of user authentication, parameter is of corresponding type.
 
@@ -22,7 +22,8 @@ class CSMConfirmAuthentication: NSObject, CSMAuthentication ...
 class CSMFingerprintAuthentication: NSObject, CSMAuthentication ...
 ```
 
-### Authentication with PIN
+### <a name="Pin">Authentication with PIN</a>
+
 
 Most basic user authentication in CM SDK in authentication with PIN, or generally, any form of password.
 
