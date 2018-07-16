@@ -96,7 +96,7 @@ On Android it checks:
 
 _Check_
 ```
-CMFingerprintUserAuth.canUseFingeprints(mContext);
+CMFingerprintUserAuth.canUseFingeprints(context);
 ```
 
 On iOS it checks:
@@ -125,14 +125,14 @@ There are 2 ways to activate fingerprint authentication in CM SDK:
 ```java
 //1.
 EnumSet<CMAuthenticationMethod> requestedAuthMethods = EnumSet.of(CMAuthenticationMethod.Pin, CMAuthenticationMethod.Fingerprint);
-CMActivation.instance(mContext).confirm(... requestedAuthMethods ...);
+CMActivation.instance(context).confirm(... requestedAuthMethods ...);
  
 //or
  
 //2.
 CMPinAuthentication userAuth = ...;
 CMAccount account = ...;
-account.activateFingeprintAuthentication(mContext, userAuth, listener);
+account.activateFingeprintAuthentication(context, userAuth, listener);
 ```
  _iOS - activation:_ 
 ```objC
