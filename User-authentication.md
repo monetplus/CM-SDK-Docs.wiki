@@ -28,7 +28,7 @@ Most basic user authentication in CM SDK in authentication with PIN, or generall
 
 PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some data. These data can be used to create instance of PinAuthentication class and use as input to CM SDK methods.
 
-_ Android: _
+  _Android:_
 ```java
 byte[] pinData = = ...;//derive value from user pin
 CMAuthentication userAuth = CMPinAuthentication.instanceForPin(pinData);
