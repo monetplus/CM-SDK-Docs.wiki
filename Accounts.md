@@ -1,5 +1,3 @@
-## Accounts
-
 Account represents enrolled identity of a user. Every successful [[activation|(De)Activation]] will create a new account in CM SDK. Data associated with each account are stored in internal storage of CM SDK.
 
 ### AccountsManager
