@@ -6,7 +6,7 @@ In order to work properly, CM SDK has to be initialized by calling init method b
 
 ###  Configuration
 
-Some behavior of CM SDK can by changed by configuration value. There are two types of configuration:
+Some behaviour of CM SDK can by changed by configuration value. There are two types of configuration:
 
    *  [config from external source](#External_config) (e.g. application, testing code)
    *  [config before build](#Build_config)
