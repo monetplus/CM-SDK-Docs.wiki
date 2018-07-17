@@ -40,7 +40,7 @@ _Proguard rules:_
 }
 ```
 
- **Beware of rule that is excluding non-application classes from obfuscation. If you have one, do not exclude CM SDK classes from obfuscation and modify the rule according to next snippet.**
+ **Beware of rule that is excluding non-application classes from obfuscation. If you have one, do not exclude CM SDK classes from obfuscation and modify the rule according to the next snippet.**
 
 _Don't exclude CM SDK classes:_ 
 ```java
@@ -49,7 +49,7 @@ _Don't exclude CM SDK classes:_
 
 ### Bridging headers (iOS)
 
-CM SDK is written in obj-C. To be able to use it in swift project, one need bridging header file with (at least) these headers from CM SDK:
+CM SDK is written in obj-C. To be able to use it in swift project, one needs bridging header file with (at least) these headers from CM SDK:
 
 _Bridging headers:_ 
 ```ObjC
