@@ -6,7 +6,7 @@ CM SDK supports multiple mean for user authentication. Application can use any o
 
 In CM SDK different kind of authentication are abstracted by Authentication interface (resp. protocol). Methods that require user authentication will need instance of any Authentication subclass as one of input parameters. If method require specific type of user authentication, parameter is of corresponding type.
 
-  _Android:_
+_Android:_
 ```java
 interface CMAuthentication ...
 class CMPinAuthentication implements CMAuthentication ...
@@ -14,7 +14,7 @@ class CMConfirmAuthentication implements CMAuthentication ...
 class CMFingerprintAuthentication implements CMAuthentication ...
 }
 ```
- _iOS (swift):_ 
+_iOS (swift):_ 
 ```swift
 protocol CSMAuthentication: NSObjectProtocol ...
 class CSMPinAuthentication: NSObject, CSMAuthentication ...
@@ -29,21 +29,21 @@ Most basic user authentication in CM SDK in authentication with PIN, or generall
 
 PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some data. These data can be used to create instance of PinAuthentication class and use as input to CM SDK methods.
 
-  _Android:_
+_Android:_
 ```java
 byte[] pinData = = ...;//derive value from user pin
 CMAuthentication userAuth = CMPinAuthentication.instanceForPin(pinData);
 //or
 CMAuthentication userAuth = new CMPinAuthentication(pinData);
 ```
- _iOS - objC:_ 
+_iOS - objC:_ 
 ```objC
 NSData *pinData = ...;//derive value from user pin
 id<CSMAuthentication> userAuth = [[CSMPinAuthentication alloc] initWithPin:pinData];
 //or
 id<CSMAuthentication> userAuth = [CSMPinAuthentication instanceForPin:pinData];
 ```
- _iOS - Swift:_ 
+_iOS - Swift:_ 
 ```swift
 let pinData: Data = ...//derive value from user pin
 let userAuth: CSMAuthentication = CSMPinAuthentication.instance(forPin: pinData)
@@ -63,13 +63,13 @@ CMAuthentication userAuth = CMConfirmAuthentication.instance;
 //or
 CMAuthentication userAuth = new CMConfirmAuthentication();
 ```
- _iOS - objC:_ 
+_iOS - objC:_ 
 ```objC
 id<CSMAuthentication> userAuth = [[CSMConfirmAuthentication alloc] init];
 //or
 id<CSMAuthentication> userAuth = [CSMConfirmAuthentication instance];
 ```
- _iOS - Swift:_ 
+_iOS - Swift:_ 
 ```swift
 let userAuth: CSMAuthentication = CSMConfirmAuthentication.instance
 //or
@@ -117,7 +117,7 @@ There are 2 ways to activate fingerprint authentication in CM SDK:
 2. additionaly, for existing account
    * start one step scenario, that contains verification of PIN, to activate fingerprint authentication
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 //1.
 EnumSet<CMAuthenticationMethod> requestedAuthMethods = EnumSet.of(CMAuthenticationMethod.Pin, CMAuthenticationMethod.Fingerprint);
@@ -130,7 +130,7 @@ CMPinAuthentication userAuth = ...;
 CMAccount account = ...;
 account.activateFingeprintAuthentication(context, userAuth, listener);
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 //1.
 CSMAuthenticationMethod requestedAuthMethods = CSMAuthenticationMethodPin | CSMAuthenticationMethodFingerprint;
@@ -148,12 +148,12 @@ CSMAccount *account = ...;
 
 Deactivation will remove data related to fingerprint authentication from internal storages.
 
-  _Android - deactivation:_
+_Android - deactivation:_
 ```java
 CMAccount account = ...;
 account.deactivateFingeprintAuthentication();
 ```
- _iOS - deactivation:_ 
+_iOS - deactivation:_ 
 ```objC
 CSMAccount *account = ...;
 [account deactivateFingerprintAuthentication];
@@ -168,7 +168,7 @@ Usage of FingeprintAuthentication consists of few steps:
 3. use instance to authenticate user (Android only)
 4. pass instance to CM SDK method
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 CMAccount account = ...;
 // 1.
@@ -187,7 +187,7 @@ helper.startListening(cryptoObj);
 CMTransaction trx = ...;
 trx.authorize(... fpAuth ...);
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 CSMAccount *account = ...;
 // 1.
