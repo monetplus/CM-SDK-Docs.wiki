@@ -64,7 +64,7 @@ CMAccount account = ...;//get account instance
 CMTransaction transaction = ...;// get transaction
 CMAuthentication userAuth = ...;// get user authorization instance
  
-transaction.authorize(mContext, account, userAuth, new CMListeners.Transaction.CMTransactionApproveListener() {
+transaction.authorize(context, account, userAuth, new CMListeners.Transaction.CMTransactionApproveListener() {
     @Override
     public void onTransactionApproveSuccess() {
         // success
@@ -76,7 +76,7 @@ transaction.authorize(mContext, account, userAuth, new CMListeners.Transaction.C
     }
 });
  
-transaction.reject(mContext, account, 0, "random msg", new CMListeners.Transaction.CMTransactionRejectListener() {
+transaction.reject(context, account, 0, "random msg", new CMListeners.Transaction.CMTransactionRejectListener() {
     @Override
     public void onTransactionRejectSuccess() {
         // success
@@ -124,7 +124,7 @@ byte[] data = ...;// data for otp generation
 Date date = ...;// date for otp generation
 CMAuthentication userAuth = ...;// get user authorization instance
  
-account.generateOtp(mContext, data, userAuth, date, new CMListeners.Otp.CMOtpListener() {
+account.generateOtp(context, data, userAuth, date, new CMListeners.Otp.CMOtpListener() {
     @Override
     public void onGenerateOtpSuccess(String otp) {
         // success
