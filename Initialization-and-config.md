@@ -10,20 +10,17 @@ In order to work properly, CM SDK has to be initialized by calling init method b
 
 Some behavior of CM SDK can by changed by configuration value. There are two types of configuration:
 
-   *  config from external source (e.g. application, testing code)
-   *  config before build
+   *  [config from external source](#External_config) (e.g. application, testing code)
+   *  [config before build](#Build_config)
 
 ### <a name="External_config">External config</a>
 
 Values of this configuration are optionally passed to CM SDK during initialization as name of properties file that contains configuration values. If no file with configuration is provided:
 
  * on Android, default values of properties will be used.
-  *  on iOS, Info.plist file will be used. If some property is not defined, default value will be used.
+ * on iOS, Info.plist file will be used. If some property is not defined, default value will be used.
 
 Currently supported configuration values are summarized in the following table.
-
-
-
 
 Property's key | Property's description | Property's value data type | Support (default value) Android | Support (default value) iOS | Status
 --- | --- | ---|---|---|---
@@ -34,8 +31,6 @@ Property's key | Property's description | Property's value data type | Support (
 `CMSDK.Config.Network.Timeout.Response` | controls network timeout for  communication | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (120) | active
 `CMSDK.Config.Network.ServerIsMock` | controls behavior used to communicate with mock server | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
 `CMSDK.Config.Control.SupportNonTouchIdBiometry` | controls usage of non fingerprint biometry type on apple devices | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/notOK.png) (-) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
-
-
 
 _Android:_ 
 ```java
@@ -53,10 +48,9 @@ _iOS - Swift:_
 CASEmobileSDK.initSDK("cm_config")
 ```
 
+### <a name="Build_config">Build config</a>
 
-### Build config
-
-Values of this configuration are hard-coded to library during build process. It contains:
+Values of this configuration are hard-coded into the library during the build process. It contains:
 
 Property's key | Property's description | Property's value data type | Support (default value) Android | Support (default value) iOS | Status
 --- | --- | ---|---|---|---
