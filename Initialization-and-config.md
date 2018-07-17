@@ -13,7 +13,7 @@ Some behavior of CM SDK can by changed by configuration value. There are two typ
    *  config from external source (e.g. application, testing code)
    *  config before build
 
-### External config
+### <a name="External_config">External config</a>
 
 Values of this configuration are optionally passed to CM SDK during initialization as name of properties file that contains configuration values. If no file with configuration is provided:
 
