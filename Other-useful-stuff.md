@@ -134,7 +134,7 @@ Intent intent = new Intent("com.android.credentials.UNLOCK");
 
 ### iOS persistent keychain
 
-Data from iOS keychain will not be deleted after app is uninstalled from device (details here). Use flag in user defaults to deactivate all accounts.
+Data from iOS keychain will not be deleted after app is uninstalled from device (details [here](https://forums.developer.apple.com/thread/36442)). Use flag in user defaults to deactivate all accounts.
 
 _Check for first run:_ 
 ```ObjC
