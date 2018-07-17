@@ -1,7 +1,6 @@
 ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/CMSDKDummies.png)
 
 # Table of Content
- * [Versions](#Versions)
  * [License](#License)
  * [Preface](#Preface)
  * [Dictionary](#Dictionary)
@@ -9,15 +8,6 @@
  * [Modules](#Modules)
  * [Threads](#Threads)
  * [Concepts](#Concepts)
-
-# <a name="Versions">Versions</a>
-
-Version | Changes | Author
- :---: | :---: | :---:
- 1.0 | first version | MCE
- 1.1 | added modules description | MCE
- 1.2 | updated configuration description, added user authentication description, added description of OTP generation, minor corrections | MCE
- | | updated proguard rules | MCE
 
 # <a name="License">License</a>
 
