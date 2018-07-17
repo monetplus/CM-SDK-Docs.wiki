@@ -9,6 +9,10 @@
  * [Threads](#Threads)
  * [Concepts](#Concepts)
 
+
+
+
+
 # <a name="License">License</a>
 
   This document remains the intellectual property of Monet +, a.s. Information contained in this document are subject to business secrets pursuant to § 17 of Act No. 513/1991 Coll. as amended. Duplication and / or transmission of any part of this document to a third party is not allowed without the prior written consent of the authors. Authors of the document agree to use the information listed in this document for the purposes specified in the title of the document.
@@ -62,6 +66,10 @@ Following concepts are described:
  * [[(De)Activation]]
  * [[Errors]]
  * [[Other useful stuff]]
+
+ # <a name="Versions"></a>
+
+[History of changes](https://github.com/monetplus/CM-SDK-Docs/wiki/_history)
 
 
 
