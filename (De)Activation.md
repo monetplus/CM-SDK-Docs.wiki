@@ -88,7 +88,7 @@ act.finish(cmPinAuthentication, new CMListeners.Activation.CMFinishListener() {
     }
 });
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 CSMAccountConfig *config = ; // get account config instance
 CSMActivation *act = [CSMActivation instance];
@@ -123,7 +123,7 @@ User may want to unpair his identity from application. In that case account data
 * offline - just delete account data from internal storage in SDK
 * online - notify CASE server that this instance should be deactivated
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 CMAccount account = ...;//get account instance
 account.deactivateOnline(context, null, true, new CMListeners.Maintenance.CMDeactivateListener() {
@@ -140,7 +140,7 @@ account.deactivateOnline(context, null, true, new CMListeners.Maintenance.CMDeac
     }
 });
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 [account deactivateOnlineFromAppId:nil forceDeactivation:true completionHandler:^(NSError * _Nullable error) {
@@ -159,7 +159,7 @@ By running activation multiple times, several accounts will be created. Every ac
 
 Application can use `AccountTypeManager` to get instances of existing types, or store modified configuration for existing account type.
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 String server = "test.case.server.com";
 String cert = "<base64CertData>";
@@ -176,7 +176,7 @@ CMAccountType type = new CMAccountType("cm_documentation", network);
 CMAccountTypeManager manager = new CMAccountTypeManager(mContext);
 manager.put(type);
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 NSString *server = @"https://test.case.server.com";
 NSString *cert = @"<base64CertData>";
@@ -195,7 +195,7 @@ CSMAccountConfig *config = [[CSMAccountConfig alloc] initWithType:@"cm_documenta
 After few unsuccessful authentication attempts, CASE server will block application instance and for the time it is blocked, it can't be used to authorize transaction. Application can start unblocking flow, which will unlock particular instance. Unblocking flow is same as activation flow, but instead of init step, it should be started by initUblock step on Activation instance.
 
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 CMActivation act = CMActivation.instance(mContext);
 CMAccount account = ...;//get account instance
@@ -213,7 +213,7 @@ act.initUnblock(account, "nick", null, new CMListeners.Activation.CMInitListener
  
 // rest is the same as activation
 ```
- _iOS - activation:_ 
+_iOS - activation:_ 
 ```objC
 CSMActivation *act = [CSMActivation instance];
 CSMAccount *account = ...;//get account instance
