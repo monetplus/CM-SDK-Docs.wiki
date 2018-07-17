@@ -1,4 +1,4 @@
-Process of pairing identity of user with application that is using CM SDK is called activation. During this process, data needed for [[account instance|Acount]] are created (or received) and stored to storage.
+Process of pairing identity of user with application that is using CM SDK is called activation. During this process, data needed for [[account instance|Accounts]] are created (or received) and stored to storage.
 
 Process of activation consist of multiple steps. At least 3 steps are required to perform activation, but it can contain more optional steps.
 
