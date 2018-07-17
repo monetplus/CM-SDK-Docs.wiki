@@ -1,10 +1,10 @@
-CM SDK supports multiple mean for user authentication. Application can use any of them, if it is supported by particular process or transaction. Currently, there are 3 types of user authentication:
+CM SDK supports multiple means for user authentication. Application can use any of them, if it is supported by particular process or transaction. Currently, there are 3 types of user authentication:
 
-* [PIN](#Pin) - authentication with PIN (or password)
-* [Confirm](#Confi) - confirmation without user authentication
-* [Fingerprint](#Fingerpr) - authentication with user fingerprint
+* [PIN](#User_authenticationPin) - authentication with PIN (or password)
+* [Confirm](#User_authenticationConfirmation) - confirmation without user authentication
+* [Fingerprint](#User_authenticationFingerprint) - authentication with user fingerprint
 
-In CM SDK different kind of authentication are abstracted by Authentication interface (resp. protocol). Methods that require user authentication will need instance of any Authentication subclass as one of input parameters. If method require specific type of user authentication, parameter is of corresponding type.
+In CM SDK different kinds of authentication are abstracted by Authentication interface (resp. protocol). Methods that require an user authentication will need an instance of any Authentication subclass as one of the input parameters. If method requires specific type of user authentication, parameter is of the corresponding type.
 
 _Android:_
 ```java
@@ -22,12 +22,12 @@ class CSMConfirmAuthentication: NSObject, CSMAuthentication ...
 class CSMFingerprintAuthentication: NSObject, CSMAuthentication ...
 ```
 
-### <a name="Pin">Authentication with PIN</a>
+### <a name="User_authenticationPin">Authentication with PIN</a>
 
 
-Most basic user authentication in CM SDK in authentication with PIN, or generally, any form of password.
+Most basic user authentication in CM SDK is authentication with PIN, or generally, any form of password.
 
-PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some data. These data can be used to create instance of PinAuthentication class and use as input to CM SDK methods.
+PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some data. These data can be used to create an instance of PinAuthentication class and use as an input to CM SDK methods.
 
 _Android:_
 ```java
@@ -51,9 +51,9 @@ let userAuth: CSMAuthentication = CSMPinAuthentication.instance(forPin: pinData)
 let userAuth: CSMAuthentication = CSMPinAuthentication(pin: pinData)
 ```
 
-### <a name="Confi">Authentication by confirmation</a>
+### <a name="User_authenticationConfirmation">Authentication by confirmation</a>
 
-Confirmation is not really a authentication. It represents user confirmation without authenticating himself. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
+Confirmation is not really an authentication. It represents user confirmation without authenticating himself. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
 
 To create ConfirmAuthentication instance no data from application are required.
 
@@ -76,13 +76,13 @@ let userAuth: CSMAuthentication = CSMConfirmAuthentication.instance
 let userAuth: CSMAuthentication = CSMConfirmAuthentication()
 ```
 
-### <a name="Fingerpr">Authentication with fingerprint</a>
+### <a name="User_authenticationFingerprint">Authentication with fingerprint</a>
 
-Latest version of operating systems support also fingerprint authentication. At least one of user's fingerprints has to be enrolled in device. Applications can authenticate user using enrolled fingers.
+Latest version of operating systems support also fingerprint authentication. At least one of user's fingerprints has to be enrolled in the device. Applications can authenticate user using enrolled fingers.
 
-CASE is using fingerprint authentication as one of alternative authentications. Each alternative authentication has separate shared secret with server and can be activated only after successful proof of knowing PIN.
+CASE is using fingerprint authentication as one of alternative authentications. Each alternative authentication has a separate shared secret with server and can be activated only after successful proof of knowing PIN.
 
-In CM SDK fingerprint authentication consist of few related scenarios. Application can check if device supports fingerprint authentication, activate or deactivate fingerprint authentication for particular account and create FingerprintAuthentication instance for methods that require it.
+In CM SDK fingerprint authentication consists of a few related scenarios. Application can check if device supports fingerprint authentication, activate or deactivate fingerprint authentication for particular account and create FingerprintAuthentication instance for methods that require it.
 
 #### Check fingerprint support
 
