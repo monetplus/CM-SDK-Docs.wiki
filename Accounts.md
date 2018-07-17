@@ -7,7 +7,7 @@ Account represents enrolled identity of a user. Every successful [[activation|(D
 Application should use `AccountsManager` class to get an instance of an account. It has several methods for retrieving 
 accounts.
 
-* Android: 
+_Android:_ 
 ```java
 try {
     CMAccount[] accounts = CMAccountsManager.instance(context).getAll();
@@ -16,12 +16,12 @@ try {
     //handle failure
 }
 ```
-* iOS - objC: 
+_iOS - objC:_ 
 ```objC
 NSSet<CSMAccount*>* accounts = [[CSMAccountsManager instance] allAccounts];
 CSMAccount* account = [accounts anyObject];
 ```
-* iOS - Swift: 
+_iOS - Swift:_ 
 ```swift
 let accounts = CSMAccountsManager.instance().allAccounts()
 if let account = accounts.first() {
@@ -39,7 +39,7 @@ Methods of account will invoke various single step processes, that have no state
 
 Generally in CASE, PIN is used as default method of user authentication. To change PIN, user have to complete pin change process. It consist of two steps: verification of old PIN and choosing new PIN. PinChange class have methods for both of them. These steps have to be called in proper order. After a successful completion of second step, user can use new pin to authenticate himself.
 
-* Android: 
+_Android:_ 
 ```java
 CMAccount account = ...;//get account instance
 CMPinChange changePin = account.changePin(context);
@@ -70,7 +70,7 @@ changePin.step1(userAuthOld, new CMListeners.PinChange.CMStep1Listener() {
     }
 });
 ```
-* iOS - objC: 
+_iOS - objC:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 CSMPinChange *pinChange = [account changePin];
