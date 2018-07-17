@@ -1,12 +1,13 @@
 Process of pairing identity of user with application that is using CM SDK is called activation. During this process, data needed for [[account instance|Accounts]] are created (or received) and stored to storage.
 
-Process of activation consists of multiple steps. At least 3 steps are required to perform activation, but it can contain more optional steps.
+Process of activation consists of multiple steps. At least 3 steps are required to perform an activation, but it can contain more optional steps.
 
-Usually, identity of an user is verified using activation code, that is delivered by some independent channel and can have multiple parts. In the activation process user should enter his PIN that will be used as knowledge factor for authentication later in activated application.
+Usually, identity of an user is verified using an activation code, that is delivered by some independent channel and can have multiple parts. In the activation process user should enter his PIN that will be used as knowledge factor for authentication later in activated application.
 
-### Activation
+### <a name="(De)ActivationActivation">Activation</a>
 
-Class that is managing activation process is called `Activation`. It has method for both mandatory and optional activation steps. All steps have to be perform in proper order and on the same instance of the class. Mandatory steps are changing the state of an instance, optional steps do not.
+
+Class that is managing activation process is called `Activation`. It has method for both mandatory and optional activation steps. All steps have to be performed in proper order and on the same instance of the class. Mandatory steps are changing the state of an instance, optional steps do not.
 
 Mandatory steps are:
 
@@ -155,7 +156,7 @@ CSMAccount *account = ...;//get account instance
 
 ### Account type
 
-By running activation multiple times, several accounts will be created. Every account has some type. Accounts with same type share network configuration.
+By running activation multiple times, several accounts will be created. Every account has some type. Accounts with the same type share network configuration.
 
 Application can use `AccountTypeManager` to get instances of existing types, or store modified configuration for existing account type.
 
@@ -192,8 +193,7 @@ CSMAccountConfig *config = [[CSMAccountConfig alloc] initWithType:@"cm_documenta
 
 ### Unblocking
 
-After few unsuccessful authentication attempts, CASE server will block application instance and for the time it is blocked, it can't be used to authorize transaction. Application can start unblocking flow, which will unlock particular instance. Unblocking flow is same as activation flow, but instead of init step, it should be started by initUblock step on Activation instance.
-
+After few unsuccessful authentication attempts, CASE server will block application instance and for the time it is blocked, it can't be used to authorize transaction. Application can start unblocking flow, which will unblock particular instance. Unblocking flow is same as [activation](#(De)ActivationActivation) flow, but instead of init step, it should be started by initUnblock step on Activation instance.
 
 _Android:_
 ```java
