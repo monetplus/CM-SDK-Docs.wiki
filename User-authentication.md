@@ -108,7 +108,7 @@ On iOS it checks:
 [CSMFingerprintUserAuth canUseFingeprints];
 ```
 
-### Activation for account
+#### Activation for account
 
 There are 2 ways to activate fingerprint authentication in CM SDK:
 
@@ -144,7 +144,7 @@ CSMAccount *account = ...;
 [account activateFingerprintAuthenticationWithPin:pinAuth completionHandler: completion];
 ```
 
-### Deactivation for account
+#### Deactivation for account
 
 Deactivation will remove data related to fingerprint authentication from internal storages.
 
@@ -159,7 +159,7 @@ CSMAccount *account = ...;
 [account deactivateFingerprintAuthentication];
 ```
 
-### Create instance
+#### Create instance
 
 Usage of FingeprintAuthentication consists of few steps:
 
