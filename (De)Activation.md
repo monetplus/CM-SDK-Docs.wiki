@@ -11,7 +11,7 @@ Class that is managing activation process is called `Activation`. It has method 
 Mandatory steps are:
 
 * init - initializes session
-* confirm - verifies last part of activation code
+* <a name="(De)ActivationConfirm">confirm</a> - verifies last part of activation code
 * finish - checks if all generated data are correct and stores them
 
 Optional steps are (one of them can be used between init and confirm):
