@@ -152,65 +152,6 @@ To offer proper authentication method to user, application can check which metho
 
 _Android:_
 ```java
-CMAccount account = ...;//get account instance
-CMTransaction transaction = ...;// get transaction
-CMAuthentication userAuth = ...;// get user authorization instance
- 
-transaction.authorize(mContext, account, userAuth, new CMListeners.Transaction.CMTransactionApproveListener() {
-    @Override
-    public void onTransactionApproveSuccess() {
-        // success
-    }
- 
-    @Override
-    public void onTransactionApproveFailure(CMException e) {
-        // handle error
-    }
-});
- 
-transaction.reject(mContext, account, 0, "random msg", new CMListeners.Transaction.CMTransactionRejectListener() {
-    @Override
-    public void onTransactionRejectSuccess() {
-        // success
-    }
- 
-    @Override
-    public void onTransactionRejectFailure(CMException e) {
-        // handle error
-    }
-});
-```
-_iOS:_ 
-```objC
-CSMAccount *account = ...;//get account instance
-CSMTransaction *trx = ...;// get transaction
-id<CSMAuthentication> userAuth = ...;// get user authorization instance
- 
-[trx authorizeWithAccount:account authentication:userAuth completionHandler:^(NSError *error) {
-    if (error != nil) {
-        // handle error
-    }
- 
-    // success
-}];
- 
-[trx rejectWithAccount:account rejectionCode:0 rejectionMessage:@"random msg" completionHandler:^(NSError *error) {
-    if (error != nil) {
-        // handle error
-    }
- 
-    // success
-}];
-```
-
-### One time passwords
-
-If device has no connection to network, application can generate one time password (OTP) for user. He can copy it to web form to authenticate himself.
-
-To generate OTP application have to provide time and can provide some data input. Generation of time based (without data) OTPs is possible.
-
-_Android:_
-```java
 CMTransaction trx = ...;
 boolean pinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.Pin);
 boolean fpAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.Fingerprint);
@@ -221,3 +162,4 @@ CSMTransaction *trx = ...;
 BOOL pinAllowed = [trx isAuthenticationAllowed:CSMAuthenticationMethodPin];
 BOOL fpAllowed = [trx isAuthenticationAllowed:CSMAuthenticationMethodFingerprint];
 ```
+
