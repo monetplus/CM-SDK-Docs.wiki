@@ -19,7 +19,7 @@ Optional steps are (one of them can be used between init and confirm):
 * verify pin - perform used authentication (usable only if user already has PIN)
 * verify activation code - verifies part of activation code
 
-  _Android - activation:_
+_Android - activation:_
 ```java
 CMAccountType type = ...; // get account type instance
 CMActivation act = CMActivation.instance(mContext);
