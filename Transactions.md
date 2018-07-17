@@ -1,4 +1,4 @@
-Authorization of transactions is most important part of CM SDK. User can either authorize transactions or reject them. Authorization usually requires some form of [[user authentication|User authentication]] - typically by PIN.
+Authorization of transactions is the most important part of CM SDK. User can either authorize transactions or reject them. Authorization usually requires some form of [[user authentication|User authentication]] - typically by PIN.
 
 ### Transaction
 
@@ -113,9 +113,9 @@ id<CSMAuthentication> userAuth = ...;// get user authorization instance
 
 ### One time passwords
 
-If device has no connection to network, application can generate one time password (OTP) for user. He can copy it to web form to authenticate himself.
+If device has no connection to network, application can generate a one time password (OTP) for user. He can copy it to a web form to authenticate himself.
 
-To generate OTP application have to provide time and can provide some data input. Generation of time based (without data) OTPs is possible.
+To generate OTP, application has to provide time and some data input. Generation of time based (without data) OTPs is possible.
 
 _Android:_
 ```java
