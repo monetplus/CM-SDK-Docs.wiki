@@ -82,9 +82,9 @@ Latest version of operating systems support also fingerprint authentication. At 
 
 CASE is using fingerprint authentication as one of alternative authentications. Each alternative authentication has a separate shared secret with server and can be activated only after successful proof of knowing PIN.
 
-In CM SDK fingerprint authentication consists of a few related scenarios. Application can check if device supports fingerprint authentication, activate or deactivate fingerprint authentication for particular account and create FingerprintAuthentication instance for methods that require it.
+In CM SDK fingerprint authentication consists of a few related scenarios. Application can [check](#checkFingerprint) if device supports fingerprint authentication, [activate](#activateFingerprint) or [deactivate](#deactivateFingerprint) fingerprint authentication for particular account and create FingerprintAuthentication instance for methods that require it.
 
-#### Check fingerprint support
+#### <a name="checkFingerprint">Check fingerprint support</a>
 
 To check if fingerprints can be used on particular device FingerprintAuthentication has static method.
 
@@ -108,7 +108,7 @@ On iOS it checks:
 [CSMFingerprintUserAuth canUseFingeprints];
 ```
 
-#### Activation for account
+#### <a name="activateFingerprint">Activation for account</a>
 
 There are 2 ways to activate fingerprint authentication in CM SDK:
 
@@ -144,7 +144,7 @@ CSMAccount *account = ...;
 [account activateFingerprintAuthenticationWithPin:pinAuth completionHandler: completion];
 ```
 
-#### Deactivation for account
+#### <a name="deactivateFingerprint">Deactivation for account</a>
 
 Deactivation will remove data related to fingerprint authentication from internal storages.
 
