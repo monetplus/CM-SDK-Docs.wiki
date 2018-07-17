@@ -4,7 +4,7 @@ Authorization of transactions is most important part of CM SDK. User can either 
 
 Application will work with instances of transaction class. It is designed as immutable class holding basic data about transaction and provides methods for particular operations. Instances of transactions can be retrieved from server by calling methods on [[account|Accounts]] instance.
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccount account = ...;//get account instance
 account.getPendingTransactions(context, new CMListeners.Transaction.CMGetPendingTransactionsListener() {
@@ -33,7 +33,7 @@ account.getTransaction(context, trxId, new CMListeners.Transaction.CMGetTransact
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 [account getPendingTransactionsWithCompletionHandler:^(NSError *error, NSArray<CSMTransaction *> *transactions) {
@@ -58,7 +58,7 @@ Currently CM SDK supports 3 operations on transactions:
 2. confirm (authorize without pin)
 3. reject
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccount account = ...;//get account instance
 CMTransaction transaction = ...;// get transaction
@@ -88,7 +88,7 @@ transaction.reject(mContext, account, 0, "random msg", new CMListeners.Transacti
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 CSMTransaction *trx = ...;// get transaction
@@ -117,7 +117,7 @@ If device has no connection to network, application can generate one time passwo
 
 To generate OTP application have to provide time and can provide some data input. Generation of time based (without data) OTPs is possible.
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccount account = ...;//get account instance
 byte[] data = ...;// data for otp generation
@@ -136,7 +136,7 @@ account.generateOtp(mContext, data, userAuth, date, new CMListeners.Otp.CMOtpLis
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 NSData *data = ...;// data for otp generation
@@ -150,7 +150,7 @@ NSString *otp = [account generateOtpFromData:data authentication:userAuth date:d
 
 To offer proper authentication method to user, application can check which methods are allowed for particular transaction.
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccount account = ...;//get account instance
 CMTransaction transaction = ...;// get transaction
@@ -180,7 +180,7 @@ transaction.reject(mContext, account, 0, "random msg", new CMListeners.Transacti
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 CSMTransaction *trx = ...;// get transaction
@@ -209,13 +209,13 @@ If device has no connection to network, application can generate one time passwo
 
 To generate OTP application have to provide time and can provide some data input. Generation of time based (without data) OTPs is possible.
 
-_Android - activation:_
+_Android:_
 ```java
 CMTransaction trx = ...;
 boolean pinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.Pin);
 boolean fpAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.Fingerprint);
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMTransaction *trx = ...;
 BOOL pinAllowed = [trx isAuthenticationAllowed:CSMAuthenticationMethodPin];
