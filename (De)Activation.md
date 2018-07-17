@@ -1,6 +1,6 @@
 Process of pairing identity of user with application that is using CM SDK is called activation. During this process, data needed for [[account instance|Accounts]] are created (or received) and stored to storage.
 
-Process of activation consist of multiple steps. At least 3 steps are required to perform activation, but it can contain more optional steps.
+Process of activation consists of multiple steps. At least 3 steps are required to perform activation, but it can contain more optional steps.
 
 Usually, identity of an user is verified using activation code, that is delivered by some independent channel and can have multiple parts. In the activation process user should enter his PIN that will be used as knowledge factor for authentication later in activated application.
 
@@ -19,10 +19,10 @@ Optional steps are (one of them can be used between init and confirm):
 * verify pin - perform used authentication (usable only if user already has PIN)
 * verify activation code - verifies part of activation code
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccountType type = ...; // get account type instance
-CMActivation act = CMActivation.instance(mContext);
+CMActivation act = CMActivation.instance(context);
  
 act.init("nick", type, null, new CMListeners.Activation.CMInitListener() {
     @Override
@@ -88,7 +88,7 @@ act.finish(cmPinAuthentication, new CMListeners.Activation.CMFinishListener() {
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccountConfig *config = ; // get account config instance
 CSMActivation *act = [CSMActivation instance];
@@ -123,7 +123,7 @@ User may want to unpair his identity from application. In that case account data
 * offline - just delete account data from internal storage in SDK
 * online - notify CASE server that this instance should be deactivated
 
-_Android - activation:_
+_Android:_
 ```java
 CMAccount account = ...;//get account instance
 account.deactivateOnline(context, null, true, new CMListeners.Maintenance.CMDeactivateListener() {
@@ -140,7 +140,7 @@ account.deactivateOnline(context, null, true, new CMListeners.Maintenance.CMDeac
     }
 });
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMAccount *account = ...;//get account instance
 [account deactivateOnlineFromAppId:nil forceDeactivation:true completionHandler:^(NSError * _Nullable error) {
@@ -159,7 +159,7 @@ By running activation multiple times, several accounts will be created. Every ac
 
 Application can use `AccountTypeManager` to get instances of existing types, or store modified configuration for existing account type.
 
-_Android - activation:_
+_Android:_
 ```java
 String server = "test.case.server.com";
 String cert = "<base64CertData>";
@@ -173,10 +173,10 @@ String networkConfigJSON = "{\n" +
 CMNetworkConfig network = new CMNetworkConfig(new JSONObject(networkConfigJSON));
 CMAccountType type = new CMAccountType("cm_documentation", network);
  
-CMAccountTypeManager manager = new CMAccountTypeManager(mContext);
+CMAccountTypeManager manager = new CMAccountTypeManager(context);
 manager.put(type);
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 NSString *server = @"https://test.case.server.com";
 NSString *cert = @"<base64CertData>";
@@ -195,9 +195,9 @@ CSMAccountConfig *config = [[CSMAccountConfig alloc] initWithType:@"cm_documenta
 After few unsuccessful authentication attempts, CASE server will block application instance and for the time it is blocked, it can't be used to authorize transaction. Application can start unblocking flow, which will unlock particular instance. Unblocking flow is same as activation flow, but instead of init step, it should be started by initUblock step on Activation instance.
 
 
-_Android - activation:_
+_Android:_
 ```java
-CMActivation act = CMActivation.instance(mContext);
+CMActivation act = CMActivation.instance(context);
 CMAccount account = ...;//get account instance
 act.initUnblock(account, "nick", null, new CMListeners.Activation.CMInitListener() {
     @Override
@@ -213,7 +213,7 @@ act.initUnblock(account, "nick", null, new CMListeners.Activation.CMInitListener
  
 // rest is the same as activation
 ```
-_iOS - activation:_ 
+_iOS:_ 
 ```objC
 CSMActivation *act = [CSMActivation instance];
 CSMAccount *account = ...;//get account instance
