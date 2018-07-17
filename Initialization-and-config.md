@@ -37,17 +37,17 @@ Property's key | Property's description | Property's value data type | Support (
 
 
 
-* Android: 
+_Android:_ 
 ```java
 // file "cm_config.properties" created in assets
 CMSDKCore.init(context, "cm_config.properties"); 
 ```
-* iOS - objC: 
+_iOS - objC:_ 
 ```objC
 // file "cm_config.plist" added to bundle resources
 [CASEmobileSDK initSDK:@"cm_config"];
 ```
-* iOS - Swift: 
+_iOS - Swift:_ 
 ```swift
 // file "cm_config.plist" added to bundle resources
 CASEmobileSDK.initSDK("cm_config")
