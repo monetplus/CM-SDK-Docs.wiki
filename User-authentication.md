@@ -172,9 +172,9 @@ Usage of FingeprintAuthentication consists of few steps:
 ```java
 CMAccount account = ...;
 // 1.
-boolean activated = account.isFingeprintAuthenticationActivated(mContext); 
+boolean activated = account.isFingeprintAuthenticationActivated(context); 
 // 2.
-CMFingerprintAuthentication fpAuth = account.getFingerprintAuthentication(mContext);
+CMFingerprintAuthentication fpAuth = account.getFingerprintAuthentication(context);
 // or
 CMFingerprintAuthentication fpAuth = CMFingerprintAuthentication.newInstanceForAccount(account);
  
