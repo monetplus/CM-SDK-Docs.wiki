@@ -31,7 +31,7 @@ if let account = accounts.first() {
 
 ### Account
 
-By using instance of account, application can communicate with CASE server. Application can use account, for example, to download waiting transactions, generate OTP, update client certificate, get value of various properties, or ping the CASE server. With the few exceptions, every method of account will result in some network communication. As noted in section [Threads](#Threads), these method use listeners resp. completion blocks  to pass results to caller.
+By using instance of account, application can communicate with CASE server. Application can use account, for example, to download waiting transactions, generate OTP, update client certificate, get value of various properties, or ping the CASE server. With the few exceptions, every method of account will result in some network communication. As noted in section [[Threads|Home]], these method use listeners resp. completion blocks  to pass results to caller.
 
 Methods of account will invoke various single step processes, that have no state and simply have input and output. Only exception of this rule is `changePin()` method which will be explained in next section.
 
