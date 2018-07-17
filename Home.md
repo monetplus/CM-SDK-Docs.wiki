@@ -25,9 +25,9 @@ Version | Changes | Author
 
 # <a name="Preface">Preface</a>
 
-[CASE](http://www.casemobile.cz/) is solution from [Monet+](https://www.monetplus.cz/) that is used for client authentication and authorization of some operations. Whole solution is fairy complex and full description is out of scope of this document. However, CASE is supporting multiple methods of authentication and authorization. One of them is called CASE mobile. Essentially it is application for mobile phones.
+[CASE](http://www.casemobile.cz/) is solution from [Monet+](https://www.monetplus.cz/) that is used for client authentication and authorization of some operations. Whole solution is fairly complex and full description is out of scope of this document. However, CASE is supporting multiple methods of authentication and authorization. One of them is called CASE mobile. Essentially it is an application for mobile phones.
 
-Only basic concepts used in CASE mobile applications a explained here. All CASE mobile applications have some common functionality. CASE mobile SDK is library that is encapsulating these common features. This document describes how to utilize them to programmers advantage. After reading this document, reader should be able to use CM SDK and build his own CASE mobile application.
+Only basic concepts used in CASE mobile applications are explained here. All CASE mobile applications have some common functionality. CASE mobile SDK is library that is encapsulating these common features. This document describes how to utilize them to programmers advantage. After reading this document, reader should be able to use CM SDK and build his own CASE mobile application.
 
 # <a name="Dictionary">Dictionary</a>
 
@@ -44,7 +44,7 @@ Life of any CASE mobile application has two stages. After installation it starts
 
 # <a name="Modules">Modules</a>
 
-In the fact, CASE mobile SDK is not one library. To provide more flexibility, it is decoupled to multiple modules (or libraries).
+In fact, CASE mobile SDK is not one library. To provide more flexibility, it is decoupled to multiple modules (or libraries).
 
    * CM SDK Core - underlying utilities for CASE mobile SDK (storage, cryptography, network, other utilities)
    * CM SDK 4 - main functionality, flow control of CASE processes with API for applications.
@@ -53,7 +53,7 @@ There is no need to distinguish between modules in this documentation. Applicati
 
 # <a name="Threads">Threads</a>
 
-Most of CM SDK work is slow (in terms of threads) and have to be done on background thread. Therefore, these methods are designed with callback for returning results as parameter. Callback contains means for passing successful and error result back to application.
+Most of CM SDK work is slow (in terms of threads) and has to be done on background thread. Therefore, these methods are designed with callback for returning results as parameter. Callback contains means for passing successful and error result back to application.
 
 Both Android and iOS version of CM SDK manages what thread will be used for particular part of code. CM SDK will switch to background thread to do hard work and switch back to main thread before calling result callback.
 
