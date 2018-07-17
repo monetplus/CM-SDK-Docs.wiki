@@ -113,7 +113,7 @@ On iOS it checks:
 There are 2 ways to activate fingerprint authentication in CM SDK:
 
 1. during account activation
-   * in second mandatory step [confirm]((De)Activation#confirm) application can specify what authentication method should be activated for newly created account
+   * in second mandatory step ([confirm]((De)Activation#(De)ActivationConfirm)) application can specify what authentication method should be activated for newly created account
 2. additionaly, for existing account
    * start one step scenario, that contains verification of PIN, to activate fingerprint authentication
 
