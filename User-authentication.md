@@ -104,7 +104,7 @@ On iOS it checks:
 * iOS 9.0+ (@available(iOS 9, *))
 * biomerty is available ([canEvaluatePolicy](https://developer.apple.com/documentation/localauthentication/lacontext/1514149-canevaluatepolicy) not returning error code LAErrorBiometryNotAvailable)
 * Touch ID sensor abailable (no Face ID) ([LAContext.biometryType](https://developer.apple.com/documentation/localauthentication/lacontext/2867583-biometrytype) == LABiometryTypeTouchID)
-  * to enable Face ID, application can provide configuration value to CM SDK
+  * to enable Face ID, application can provide [configuration value](Initialization and config#External_config) to CM SDK
 * enrolled fingerprints  ([canEvaluatePolicy](https://developer.apple.com/documentation/localauthentication/lacontext/1514149-canevaluatepolicy) not returning error code LAErrorBiometryNotEnrolled)
 
 _Check_
