@@ -101,7 +101,7 @@ CMFingerprintUserAuth.canUseFingeprints(context);
 
 On iOS it checks:
 
-* iOS 9.0+ (@available(iOS 9, *))
+* iOS 9.0+ (`@available(iOS 9, *)`)
 * biomerty is available ([canEvaluatePolicy](https://developer.apple.com/documentation/localauthentication/lacontext/1514149-canevaluatepolicy) not returning error code LAErrorBiometryNotAvailable)
 * Touch ID sensor abailable (no Face ID) ([LAContext.biometryType](https://developer.apple.com/documentation/localauthentication/lacontext/2867583-biometrytype) == LABiometryTypeTouchID)
   * to enable Face ID, application can provide [configuration value](Initialization%20and%20config#External_config) to CM SDK
