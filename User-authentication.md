@@ -168,7 +168,7 @@ Usage of FingeprintAuthentication consists of few steps:
 3. use instance to authenticate user (Android only)
 4. pass instance to CM SDK method
 
-_Android - activation:_
+_Android - authentication:_
 ```java
 CMAccount account = ...;
 // 1.
@@ -187,7 +187,7 @@ helper.startListening(cryptoObj);
 CMTransaction trx = ...;
 trx.authorize(... fpAuth ...);
 ```
-_iOS - activation:_ 
+_iOS - authentication:_ 
 ```objC
 CSMAccount *account = ...;
 // 1.
