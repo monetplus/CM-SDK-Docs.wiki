@@ -7,7 +7,7 @@ Application will work with instances of transaction class. It is designed as imm
 _Android - activation:_
 ```java
 CMAccount account = ...;//get account instance
-account.getPendingTransactions(mContext, new CMListeners.Transaction.CMGetPendingTransactionsListener() {
+account.getPendingTransactions(context, new CMListeners.Transaction.CMGetPendingTransactionsListener() {
     @Override
     public void onGetPendingTransactionsSuccess(CMTransaction[] cmTransactions) {
         // handle transactions
@@ -20,7 +20,7 @@ account.getPendingTransactions(mContext, new CMListeners.Transaction.CMGetPendin
 });
  
 String trxId = ...; //get transaction id
-account.getTransaction(mContext, trxId, new CMListeners.Transaction.CMGetTransactionListener() {
+account.getTransaction(context, trxId, new CMListeners.Transaction.CMGetTransactionListener() {
  
     @Override
     public void onGetTransactionSuccess(CMTransaction cmTransaction) {
