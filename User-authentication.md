@@ -93,8 +93,6 @@ On Android it checks:
 * Android 6.0+ (SDK_INT >= M)
 *  hardware available ([isHardwareDetected()](https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager.html#isHardwareDetected()))
 *  enrolled fingerprints ([isHardwareDetected()](https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager.html#hasEnrolledFingerprints()))
-
-_Check_
 ```
 CMFingerprintUserAuth.canUseFingeprints(context);
 ```
@@ -106,8 +104,6 @@ On iOS it checks:
 * Touch ID sensor abailable (no Face ID) ([LAContext.biometryType](https://developer.apple.com/documentation/localauthentication/lacontext/2867583-biometrytype) == LABiometryTypeTouchID)
   * to enable Face ID, application can provide [configuration value](Initialization%20and%20config#External_config) to CM SDK
 * enrolled fingerprints  ([canEvaluatePolicy](https://developer.apple.com/documentation/localauthentication/lacontext/1514149-canevaluatepolicy) not returning error code LAErrorBiometryNotEnrolled)
-
-_Check_
 ```
 [CSMFingerprintUserAuth canUseFingeprints];
 ```
