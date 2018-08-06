@@ -29,7 +29,6 @@ Property's key | Property's description | Property's value data type | Support (
 `CMSDK.Config.Network.Timeout.Response` | controls network timeout for  communication | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (120) | active
 `CMSDK.Config.Network.ServerIsMock` | controls behavior used to communicate with mock server | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
 `CMSDK.Config.Control.SupportNonTouchIdBiometry` | controls usage of non fingerprint biometry type on apple devices | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/notOK.png) (-) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
-`CMSDK.Config.Storage.UseOldAndroidKeystore` | controls usage of AKS on android from 4.3 to 5.* | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (true) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/notOK.png) (-)
 
 _Android:_ 
 ```java
