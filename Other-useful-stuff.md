@@ -132,6 +132,9 @@ Intent intent = new Intent("com.android.credentials.UNLOCK");
                 finish();
 ```
 
+_Account's data integrity_
+To handle case, when app is returning to foreground after AKS was wiped by the system, `CMAccount` has `checkDataIntegrity()` method. Application should call this method in `onResume()` method of activities that are using account's data or calling network services.
+
 ### iOS persistent keychain
 
 Data from iOS keychain will not be deleted after app is uninstalled from device (details [here](https://forums.developer.apple.com/thread/36442)). Use flag in user defaults to deactivate all accounts.
