@@ -133,6 +133,7 @@ Intent intent = new Intent("com.android.credentials.UNLOCK");
 ```
 
 _Account's data integrity_
+
 To handle case, when app is returning to foreground after AKS was wiped by the system, `CMAccount` has `checkDataIntegrity()` method. Application should call this method in `onResume()` method of activities that are using account's data or calling network services.
 
 ### iOS persistent keychain
