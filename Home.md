@@ -1,4 +1,4 @@
-![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/CMSDKDummies.png)
+
 
 # Table of Content
  * [License](#License)
