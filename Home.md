@@ -34,26 +34,20 @@ OS | operating system (etc. Android, iOS)
 
 # <a name="HighLD">High level description</a>
 
-Life of any CASE mobile application has two stages. After installation it starts with no data and its functionality is limited. User has to pair it with his identity. This enrolment process is called activation. After successful activation CM is in activated state and can be used for authentication or authorization.
+Life of any CASE mobile application has two stages. After installation, it starts with no data and its functionality is limited. User has to pair it with his identity. This enrolment process is called activation. After successful activation CM is in activated state and can be used for authentication or authorization.
 
 # <a name="Modules">Modules</a>
 
-In fact, CASE mobile SDK is not one library. To provide more flexibility, it is decoupled to multiple modules (or libraries).
+In fact, CASE mobile SDK is not one library. To provide more flexibility, it is decoupled to multiple modules (or libraries) with various dependencies.
 
    * CM SDK Core - underlying utilities for CASE mobile SDK (storage, cryptography, network, other utilities)
    * CM SDK 4 - main functionality, flow control of CASE processes with API for applications.
 
-There is no need to distinguish between modules in this documentation. Applications rarely use classes or methods that are not from API of CM SDK 4. Therefore we refer to CASE mobile SDK as if it was one library.
-
-# <a name="Threads">Threads</a>
-
-Most of CM SDK work is slow (in terms of threads) and has to be done on background thread. Therefore, these methods are designed with callback for returning results as parameter. Callback contains means for passing successful and error result back to application.
-
-Both Android and iOS version of CM SDK manages what thread will be used for particular part of code. CM SDK will switch to background thread to do hard work and switch back to main thread before calling result callback.
+There is no need to distinguish between modules in this documentation. Applications rarely use classes or methods, that are not from API of CM SDK 4. Therefore, we refer to CASE mobile SDK as if it was one library.
 
 # <a name="Concepts">Concepts</a>
 
-Following subsections will explain ideas behind different parts and concepts of CM SDK. Only general principles are explained here. Low level information (like description of method inputs) are out of scope of this documentation. For details check javadoc and header files.
+Following subsections will explain ideas behind different parts and concepts of CM SDK. Only general principles are explained here. Low level information (like description of method inputs and outputs) are out of scope of this documentation. For details check corresponding javadoc and swiftdoc.
 
 Documentation also contains code snippets to show usage of particular methods, classes or groups of classes on Android, iOS or both platforms.
 
@@ -65,6 +59,8 @@ Following concepts are described:
  * [[Transactions]]
  * [[(De)Activation]]
  * [[Errors]]
+ * [[Threads]]
+ * [[Logging]]
  * [[Other useful stuff]]
 
  # <a name="Versions"></a>
