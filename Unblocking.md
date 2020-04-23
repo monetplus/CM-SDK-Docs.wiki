@@ -1,0 +1,21 @@
+### Unblocking
+
+After few unsuccessful authentication attempts, CASE server will block application instance and for the time it is blocked, it can't be used to authorize any transaction. Application can start unblocking flow, which will unblock a particular instance. Unblocking flow is same as [activation](#ActivationActivation) flow, but instead of init step, it should be started by initUnblock method on Activation instance.
+
+_Android:_
+```java
+CMActivation act = CMActivation.instance(context);
+CMAccount account = ...;//get account instance
+CMInitListener listener = ...;
+String nickname = ...; // get nickname from user or storage
+act.initUnblock(account, nickname, null, listener);
+// proceed with other activation methods
+```
+_iOS:_ 
+```swift
+let act = CSMActivation.instance()
+let account: CSMAccount = ...; // get account instance
+let nickname: String = ... // get nickname from user or storage
+act.initiateUnblocking(account: account, nickname: nickname) { (result) in /*...*/ }
+// proceed with other activation methods
+```

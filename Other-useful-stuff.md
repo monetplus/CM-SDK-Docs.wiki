@@ -1,20 +1,3 @@
-### Utilities
-
-CM SDK have utility classes containing general methods, that might be useful for application
-
-_Android:_
-```java
-CMUtils.java
-CMDeviceAndAppUtils.java
-CMSecurityUtils.java
-```
-_iOS:_ 
-```objC
-CSMUtils.h
-CSMDeviceUtils.h
-CSMSecurityUtils.h
-```
-
 ### Proguard (Android)
 
 Release versions of CM SDK are not fully obfuscated. Naturally, classes from library's API have to stay intact. Rest of obfuscation job is left for integrating application. Almost all classes from CM SDK can be obfuscated with release of an application. Here are rules for proguard that are required by CM SDK:
@@ -45,40 +28,6 @@ _Proguard rules:_
 _Don't exclude CM SDK classes:_ 
 ```java
 -keepnames class !com.example.app.**, !com.aheaditec.casemobilesdk.** { *; }
-```
-
-### Bridging headers (iOS)
-
-CM SDK is written in obj-C. To be able to use it in swift project, one needs bridging header file with (at least) these headers from CM SDK:
-
-_Bridging headers:_ 
-```ObjC
-#import CASEmobileSDK.h
-#import CSMAccount.h
-#import CSMAccountConfig.h
-#import CSMAccountTypeManager.h
-#import CSMAccountsManager.h
-#import CSMActivation.h
-#import CSMActivationData.h
-#import CSMAppValidator.h
-#import CSMClientCertConfig.h
-#import CSMConfigSDK.h
-#import CSMConstants.h
-#import CSMDeviceFlagsHandler.h
-#import CSMDeviceInfo.h
-#import CSMDeviceUtils.h
-#import CSMGeoLocationHandler.h
-#import CSMInfo.h
-#import CSMLog.h
-#import CSMNetworkConfig.h
-#import CSMPinChange.h
-#import CSMPlistStorage.h
-#import CSMSecurityUtils.h
-#import CSMSensitiveData.h
-#import CSMSensitiveDataTransaction.h
-#import CSMStorage.h
-#import CSMTransaction.h
-#import CSMUtils.h
 ```
 
 ### Forgetful keystore (Android)
