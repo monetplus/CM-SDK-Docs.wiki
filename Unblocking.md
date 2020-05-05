@@ -14,7 +14,7 @@ act.initUnblock(account, nickname, null, listener);
 _iOS:_ 
 ```swift
 let act = CSMActivation.instance()
-let account: CSMAccount = ...; // get account instance
+let account: CSMAccount = ... // get account instance
 let nickname: String = ... // get nickname from user or storage
 act.initiateUnblocking(account: account, nickname: nickname) { (result) in /*...*/ }
 // proceed with other activation methods

@@ -76,9 +76,9 @@ Intent for unlock dialog.
 _Unlock AKS Intent:_ 
 ```java
 Intent intent = new Intent("com.android.credentials.UNLOCK");
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-                finish();
+intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+startActivity(intent);
+finish();
 ```
 
 _Account's data integrity_
@@ -92,17 +92,17 @@ Data from iOS keychain will not be deleted after app is uninstalled from device 
 _Check for first run:_ 
 ```ObjC
 if UserDefaults.standard.value(forKey: "FirstRun") == nil {
-            for account: CSMAccount in CSMAccountsManager.instance().allAccounts() {
-                account.deactivateOffline()
-            }
-             
-            let configManager = CSMAccountTypeManager.instance()
-            for accountType: String in configManager.allTypes() {
-                configManager.removeConfig(forType: accountType)
-            }
-             
-            UserDefaults.standard.set("1strun", forKey: "FirstRun")
-            UserDefaults.standard.synchronize()
+    for account: CSMAccount in CSMAccountsManager.instance().allAccounts() {
+        account.deactivateOffline()
+    }
+     
+    let configManager = CSMAccountTypeManager.instance()
+    for accountType: String in configManager.allTypes() {
+        configManager.removeConfig(forType: accountType)
+    }
+     
+    UserDefaults.standard.set("1strun", forKey: "FirstRun")
+    UserDefaults.standard.synchronize()
 }
 ```
 

@@ -14,11 +14,6 @@ try {
     //handle failure
 }
 ```
-_iOS - objC:_ 
-```objC
-NSSet<CSMAccount*>* accounts = [[CSMAccountsManager instance] allAccounts];
-CSMAccount* account = [accounts anyObject];
-```
 _iOS - Swift:_ 
 ```swift
 let accounts = CSMAccountsManager.instance().allAccounts()
@@ -39,55 +34,30 @@ Generally in CASE, PIN is used as default method of user authentication. To chan
 
 _Android:_ 
 ```java
-CMAccount account = ...;//get account instance
+CMAccount account = ...; // get account instance
 CMPinChange changePin = account.changePin(context);
+
 byte[] oldPin = ...;//derive value from old user pin
-CMPinAuthentication userAuthOld = CMPinAuthentication.instanceForPin(oldPin))
-changePin.step1(userAuthOld, new CMListeners.PinChange.CMStep1Listener() {
- 
-    @Override
-    public void onStep1Success() {
-        byte[] newPin = ...;//derive value from new user pin       
-        CMPinAuthentication userAuthNew = CMPinAuthentication.instanceForPin(newPin))
-        changePin.step2(userAuthNew, new CMListeners.PinChange.CMStep2Listener() {
-            @Override
-            public void onStep2Success() {
-                //success
-            }
- 
-            @Override
-            public void onStep2Failure(CMException e) {
-                //handle error
-            }
-        });
-    }
- 
-    @Override
-    public void onStep1Failure(CMException e) {
-        //handle error
-    }
-});
+CMPinAuthentication oldPinAuth = new CMPinAuthentication(oldPin)
+CMStep1Listener listener = ...;
+changePin.step1(oldPinAuth, listener) 
+
+byte[] newPin = ...; // derive value from new user pin       
+CMPinAuthentication newPinAuth = new CMPinAuthentication(newPin)
+CMStep2Listener listener2 = ...;
+changePin.step2(newPinAuth, listener2)
 ```
-_iOS - objC:_ 
-```objC
-CSMAccount *account = ...;//get account instance
-CSMPinChange *pinChange = [account changePin];
-NSData *oldPinData = ...;//derive value from old user pin
-CSMPinAuthentication *userAuthOld = [[CSMPinAuthentication alloc] initWithPin:oldPinData];
-[pinChange step1WithOldPin:userAuthOld completionHandler:^(NSError *error) {
- 
-    if (error != nil) {
-        //handle error
-    }
- 
-    NSData *newPinData = ...;//derive value from new user pin
-    CSMPinAuthentication *userAuthNew = [[CSMPinAuthentication alloc] initWithPin:newPinData];
-    [pinChange step2WithNewPin:userAuthNew completionHandler:^(NSError *error) {
-        if (error != nil) {
-            //handle error
-        }
-        //success
-    }];
-}];
+_iOS:_ 
+```swift
+let account: CSMAccount = ... // get account instance
+let changePin = account.changePin()
+
+let oldPin: Data = ... // derive value from user pin
+let oldPinAuth = CSMPinAuthentication(pin: oldPin)
+changePin.step1(withOldPin: oldPinAuth) { error in /*...*/ }
+
+let newPinData = pin.data(using: .utf8) ?? Data()
+let newPinAuth: CSMPinAuthentication = ...
+changePin.step2(withNewPin: newPinAuth) { error in /*...*/ }
 ```
 

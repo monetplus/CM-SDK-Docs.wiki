@@ -10,50 +10,21 @@ Application will work with instances of transaction class. It is designed as imm
 
 _Android:_
 ```java
-CMAccount account = ...;//get account instance
-account.getPendingTransactions(context, new CMListeners.Transaction.CMGetPendingTransactionsListener() {
-    @Override
-    public void onGetPendingTransactionsSuccess(CMTransaction[] cmTransactions) {
-        // handle transactions
-    }
+CMAccount account = ...; // get account instance
+CMGetPendingTransactionsListener listenerGetPendingTransactions = ...;
+account.getPendingTransactions(context, listenerGetPendingTransactions);
  
-    @Override
-    public void onGetPendingTransactionsFailure(final CMException e) {
-        // handle error
-    }
-});
- 
-String trxId = ...; //get transaction id
-account.getTransaction(context, trxId, new CMListeners.Transaction.CMGetTransactionListener() {
- 
-    @Override
-    public void onGetTransactionSuccess(CMTransaction cmTransaction) {
-        // handle transaction
-    }
- 
-    @Override
-    public void onGetTransactionFailure(CMException e) {
-        // handle error
-    }
-});
+String trxId = ...; // get transaction id
+CMGetTransactionListener listenerGetTransaction = ...;
+account.getTransaction(context, trxId, listenerGetTransaction);
 ```
 _iOS:_ 
-```objC
-CSMAccount *account = ...;//get account instance
-[account getPendingTransactionsWithCompletionHandler:^(NSError *error, NSArray<CSMTransaction *> *transactions) {
-        if (error != nil) {
-            // handle error
-        }
-        // handle transactions
-    }];
+```swift
+let account: CSMAccount = ... // get account instance
+account.getPendingTransactions() { error, transactions in /*...*/ }
  
-NSString *trxId = ...;//get transaction id
-[account getTransactionWithId:trxId completionHandler:^(NSError *error, CSMTransaction *transaction) {
-        if (error != nil) {
-            //handle error
-        }
-        // handle transaction
-    }];
+let trxId: String = ... // get transaction id
+account.getTransactionWithId(transactionId) { error, transaction in /*...*/ }
 ```
 There are multiple types of transaction used for various business and internal purposes (e.g. financial transaction, info message). Types are listed in `CMTransaction.Type` and `CSMTransactionType` enums respectively.
 
@@ -68,55 +39,25 @@ Authorization requires some form of authentication - typically by PIN. For more 
 
 _Android:_
 ```java
-CMAccount account = ...;//get account instance
+CMAccount account = ...;// get account instance
 CMTransaction transaction = ...;// get transaction
+
 CMAuthentication userAuth = ...;// get user authorization instance
+CMTransactionApproveListener listenerAuthorize = ...;
+transaction.authorize(context, account, userAuth, listenerAuthorize);
  
-transaction.authorize(context, account, userAuth, new CMListeners.Transaction.CMTransactionApproveListener() {
-    @Override
-    public void onTransactionApproveSuccess() {
-        // success
-    }
- 
-    @Override
-    public void onTransactionApproveFailure(CMException e) {
-        // handle error
-    }
-});
- 
-transaction.reject(context, account, 0, "random msg", new CMListeners.Transaction.CMTransactionRejectListener() {
-    @Override
-    public void onTransactionRejectSuccess() {
-        // success
-    }
- 
-    @Override
-    public void onTransactionRejectFailure(CMException e) {
-        // handle error
-    }
-});
+CMTransactionRejectListener listenerReject = ...;
+transaction.reject(context, account, 0, "random msg", listenerReject);
 ```
 _iOS:_ 
-```objC
-CSMAccount *account = ...;//get account instance
-CSMTransaction *trx = ...;// get transaction
-id<CSMAuthentication> userAuth = ...;// get user authorization instance
- 
-[trx authorizeWithAccount:account authentication:userAuth completionHandler:^(NSError *error) {
-    if (error != nil) {
-        // handle error
-    }
- 
-    // success
-}];
- 
-[trx rejectWithAccount:account rejectionCode:0 rejectionMessage:@"random msg" completionHandler:^(NSError *error) {
-    if (error != nil) {
-        // handle error
-    }
- 
-    // success
-}];
+```swift
+let account: CSMAccount = ... // get account instance
+let trx: CSMTransaction = ... // get transaction
+
+CMAuthentication userAuth = ...; // get user authorization instance 
+trx.authorize(with: account, authentication: userAuht) { error in /*...*/
+
+trx.reject(with: account, rejectionCode: 0, rejectionMessage: "random msg") { error in /*...*/ }
 ```
 When one these methods is finished, CASE (upon request from another system) can inform callers about user's decision on how to process operation that initiated transaction in CM. 
 
@@ -128,32 +69,21 @@ To generate one time password (OTP), application has to provide some data challe
 
 _Android:_
 ```java
-CMAccount account = ...;//get account instance
-byte[] data = ...;// data for otp generation
-Date date = ...;// date for otp generation
-CMAuthentication userAuth = ...;// get user authorization instance
- 
-account.generateOtp(context, data, userAuth, date, new CMListeners.Otp.CMOtpListener() {
-    @Override
-    public void onGenerateOtpSuccess(String otp) {
-        // success
-    }
- 
-    @Override
-    public void onGenerateOtpFailure(CMException error) {
-        // handle error
-    }
-});
+CMAccount account = ...; // get account instance
+byte[] data = ...; // data for otp generation
+Date date = ...; // date for otp generation
+CMAuthentication userAuth = ...; // get user authorization instance
+CMOtpListener listener = ...;
+String otp = account.generateOtp(context, data, userAuth, date, listener);
 ```
 _iOS:_ 
-```objC
-CSMAccount *account = ...;//get account instance
-NSData *data = ...;// data for otp generation
-NSDate *date = ...;// time for otp generation
-id<CSMAuthentication> userAuth = ...;// get user authorization instance
- 
-NSString *otp = [account generateOtpFromData:data authentication:userAuth date:date ...];
-```
+```swift
+let account: CSMAccount = ... // get account instance
+let data = ... // data for otp generation
+let date = ... // date for otp generation
+CMAuthentication userAuth = ... // get user authorization instance
+let otpCode = try account.generateOtp(from: data, authentication: userAuth, date: date)
+ ```
 
 ### Check for authentication methods
 
@@ -161,14 +91,16 @@ To offer proper authentication type and related UI to user, application can chec
 
 _Android:_
 ```java
-CMTransaction trx = ...;
+CMTransaction trx = ...; // get transaction instance
 boolean pinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.PIN);
+boolean noPinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.NO_PIN);
 boolean bioAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.BIOMETRICS);
 ```
 _iOS:_ 
-```objC
-CSMTransaction *trx = ...;
-BOOL pinAllowed = [trx isAuthenticationAllowed:pin];
-BOOL bioAllowed = [trx isAuthenticationAllowed:biometrics];
+```swift
+let trx: CSMTransaction = ... // get transaction instance
+let pinAllowed = csmTransaction.isAuthenticationAllowed(method: .pin);
+let noPinAllowed = csmTransaction.isAuthenticationAllowed(method: .noPin);
+let bioAllowed = csmTransaction.isAuthenticationAllowed(method: .biometrics);
 ```
 
