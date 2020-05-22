@@ -34,7 +34,7 @@ OS | operating system (etc. Android, iOS)
 
 # <a name="HighLD">High level description</a>
 
-Life of any CASE mobile application has two stages. After installation, it starts with no data and its functionality is limited. User has to pair it with his identity. This enrolment process is called activation. After successful activation CM is in activated state and can be used for authentication or authorization.
+Life of any CASE mobile application has two stages. After installation, it starts with no data and its functionality is limited. User has to pair it with his/her identity. This enrollment process is called activation. After successful activation CM is in activated state and can be used for authentication or authorization.
 
 # <a name="Modules">Modules</a>
 
