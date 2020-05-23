@@ -57,7 +57,7 @@ Following concepts are described:
  * [[Accounts]]
  * [[User authentication]]
  * [[Transactions]]
- * [[(De)Activation]]
+ * [[Deactivation]]
  * [[Errors]]
  * [[Threads]]
  * [[Logging]]
