@@ -9,14 +9,14 @@ There is also method, that does not require internet connection, but requires mo
 Application will work with instances of transaction class. It is designed as immutable class holding basic data about transaction and provides methods for particular operations. If internet connection is available, instances of transactions can be retrieved from server by calling methods on [[account|Accounts]] instance.
 
 _Android:_
-```java
-CMAccount account = ...; // get account instance
-CMGetPendingTransactionsListener listenerGetPendingTransactions = ...;
-account.getPendingTransactions(context, listenerGetPendingTransactions);
- 
-String trxId = ...; // get transaction id
-CMGetTransactionListener listenerGetTransaction = ...;
-account.getTransaction(context, trxId, listenerGetTransaction);
+```kotlin
+val account: CMAccount = ... // get account instance
+val listenerGetPendingTransactions: CMGetPendingTransactionsListener = ...
+account.getPendingTransactions(context, listenerGetPendingTransactions)
+
+val trxId: String = ... // get transaction id
+val listenerGetTransaction: CMGetTransactionListener = ...
+account.getTransaction(context, trxId, listenerGetTransaction)
 ```
 _iOS:_ 
 ```swift
@@ -38,16 +38,16 @@ Depending on a type of transaction, it can be further processed. Currently, CM S
 Authorization requires some form of authentication - typically by PIN. For more details see [[user authentication|User authentication]] section.
 
 _Android:_
-```java
-CMAccount account = ...;// get account instance
-CMTransaction transaction = ...;// get transaction
+```kotlin
+val account: CMAccount = ... // get account instance
+val transaction: CMTransaction = ... // get transaction
 
-CMAuthentication userAuth = ...;// get user authorization instance
-CMTransactionApproveListener listenerAuthorize = ...;
-transaction.authorize(context, account, userAuth, listenerAuthorize);
- 
-CMTransactionRejectListener listenerReject = ...;
-transaction.reject(context, account, 0, "random msg", listenerReject);
+val userAuth: CMAuthentication = ... // get user authorization instance
+val listenerAuthorize: CMTransactionApproveListener = ...
+transaction.authorize(context, account, userAuth, listenerAuthorize)
+
+val listenerReject: CMTransactionRejectListener = ...
+transaction.reject(context, account, 0, "random msg", listenerReject)
 ```
 _iOS:_ 
 ```swift
@@ -68,13 +68,13 @@ If device has no connection to network, application can generate a one time pass
 To generate one time password (OTP), application has to provide some data challenge and time. Integrating application is responsible for harvesting of a data challenge. Generation of time based (without data) OTPs is possible.
 
 _Android:_
-```java
-CMAccount account = ...; // get account instance
-byte[] data = ...; // data for otp generation
-Date date = ...; // date for otp generation
-CMAuthentication userAuth = ...; // get user authorization instance
-CMOtpListener listener = ...;
-String otp = account.generateOtp(context, data, userAuth, date, listener);
+```kotlin
+val account: CMAccount = ... // get account instance
+val data: ByteArray = ... // data for otp generation
+val date: Date = ... // date for otp generation
+val userAuth: CMAuthentication = ... // get user authorization instance
+val listener: CMOtpListener = ...
+val otp: String = account.generateOtp(context, data, userAuth, date, listener)
 ```
 _iOS:_ 
 ```swift
@@ -90,12 +90,13 @@ let otpCode = try account.generateOtp(from: data, authentication: userAuth, date
 To offer proper authentication type and related UI to user, application can check, which authentication methods are allowed for particular transaction. Supported methods are listed in CMAuthenticationMethod and CSMAuthenticationMethod enums respectively. 
 
 _Android:_
-```java
-CMTransaction trx = ...; // get transaction instance
-boolean pinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.PIN);
-boolean noPinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.NO_PIN);
-boolean bioAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.BIOMETRICS);
+```kotlin
+val trx: CMTransaction = ... // get transaction instance
+val pinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.PIN)
+val noPinAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.NO_PIN)
+val bioAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.BIOMETRICS)
 ```
+
 _iOS:_ 
 ```swift
 let trx: CSMTransaction = ... // get transaction instance

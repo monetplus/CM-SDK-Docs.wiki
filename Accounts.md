@@ -8,10 +8,10 @@ accounts.
 _Android:_ 
 ```java
 try {
-    CMAccount[] accounts = CMAccountsManager.instance(context).getAll();
-    CMAccount account = accounts[0]
-} catch (CMStorageException e) {
-    //handle failure
+    val accounts: Array<CMAccount> = CMAccountsManager.instance(context).getAll()
+    val account: CMAccount = accounts[0]
+} catch (e: CMStorageException) {
+    // handle failure
 }
 ```
 _iOS - Swift:_ 

@@ -8,12 +8,12 @@ Deactivation is a process of unpairing user's identity from activated applicatio
 Online deactivation only notifies server that it should deactivate an instance in its database. Online deactivation does not include removing of an account from local CM SDK storage.
 
 _Android:_
-```java
-CMAccount account = ...; // get account instance
-CMDeactivateListener listener = ...;
-account.deactivateOnline(context, null, true, listener);
+```kotlin
+val account: CMAccount = ... // get account instance
+val listener: CMDeactivateListener = ...
+account.deactivateOnline(context, null, true, listener)
 
-account.deactivateOffline(context);
+account.deactivateOffline(context)
 ```
 _iOS:_ 
 ```swift

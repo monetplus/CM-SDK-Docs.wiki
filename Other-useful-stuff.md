@@ -35,50 +35,52 @@ _Don't exclude CM SDK classes:_
 On some devices, AKS can be wiped by system (details [here](https://doridori.github.io/android-security-the-forgetful-keystore/#sthash.RrjAPiZj.dpbs)). CM SDK is checking exception during initialization and error codes indicating invalid state of AKS can be returned. App can handle these error codes as follows.
 
 _AKS related error codes:_ 
-```java
+```kotlin
 try {
-           int result = CMSDKCore.init(this);
-           Logger.logDebug(TAG, "result = " + result);
- 
-           switch (result) {
-               case 0:
-                   // no error
-                   break;
- 
-               case CMStorageException.ANDROID_KEYSTORE_LOCKED:
-                   Logger.logError(TAG, "Keystore locked");
-                   startActivity(LockedAksActivity.getStartIntent(this));
-                   finish();
-                   return;
- 
-               case CMStorageException.ANDROID_KEYSTORE_WIPED:
-                   Logger.logError(TAG, "Keystore wiped");
-                   startActivity(WipedAksActivity.getStartIntent(this));
-                   finish();
-                   return;
- 
-               default:
-                   Logger.logError(TAG, "Another error = " + result);
-                   Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show();
-                   finish();
-                   return;
-           }
-       } catch (Exception e) {
-           Logger.logException(e, true);
-           Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show();
-           finish();
-           return;
-       }
+    val result = CMSDKCore.init(this)
+    Logger.logDebug(TAG, "result = $result")
+
+    when (result) {
+        0 -> {
+        // no error 
+        }
+        
+        CMStorageException.ANDROID_KEYSTORE_LOCKED -> {
+            Logger.logError(TAG, "Keystore locked")
+            startActivity(LockedAksActivity.getStartIntent(this))
+            finish()
+        }
+        
+        CMStorageException.ANDROID_KEYSTORE_WIPED -> {
+            Logger.logError(TAG, "Keystore wiped")
+            startActivity(WipedAksActivity.getStartIntent(this))
+            finish()
+        }
+        
+        else -> {
+            Logger.logError(TAG, "Another error = $result")
+            Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show()
+            finish()
+        }
+    }
+} catch (e: Exception) {
+    Logger.logException(e, true)
+    Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show()
+    finish()
+}
+
 ```
 
 Intent for unlock dialog.
 
 _Unlock AKS Intent:_ 
-```java
-Intent intent = new Intent("com.android.credentials.UNLOCK");
-intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-startActivity(intent);
-finish();
+```kotlin
+val intent = Intent("com.android.credentials.UNLOCK").apply {
+    flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
+}
+
+startActivity(intent)
+finish()
 ```
 
 _Account's data integrity_

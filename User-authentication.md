@@ -7,11 +7,11 @@ CM SDK supports multiple means for user authentication. Application can use any 
 In CM SDK different kinds of authentication are abstracted by Authentication interface (resp. protocol). Methods that require a user authentication will need an instance of any Authentication subclass as one of the input parameters. If method requires specific type of user authentication, parameter is of the corresponding type.
 
 _Android:_
-```java
+```kotlin
 interface CMAuthentication ...
-class CMPinAuthentication implements CMAuthentication ...
-class CMConfirmAuthentication implements CMAuthentication ...
-class CMBiometricAuthentication implements CMAuthentication ...
+class CMPinAuthentication : CMAuthentication ...
+class CMConfirmAuthentication : CMAuthentication ...
+class CMBiometricAuthentication : CMAuthentication ...
 ```
 _iOS:_ 
 ```swift
@@ -28,11 +28,11 @@ Most basic user authentication in CM SDK is authentication with PIN, or generall
 PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some binary data. Anything from simple UTF-8 encoding to more complex derivation like hashing or PBKDF2 is acceptable. These data can be used to create an instance of PinAuthentication class and use as an input to CM SDK methods.
 
 _Android:_
-```java
-byte[] pinData = = ...;//derive value from user pin
-CMAuthentication userAuth = CMPinAuthentication.instanceForPin(pinData);
-//or
-CMAuthentication userAuth = new CMPinAuthentication(pinData);
+```kotlin
+val pinData: ByteArray = ... // derive value from user pin
+val userAuth: CMAuthentication = CMPinAuthentication.instanceForPin(pinData)
+// or
+val userAuth: CMAuthentication = CMPinAuthentication(pinData)
 ```
 _iOS:_ 
 ```swift
@@ -49,10 +49,10 @@ Confirmation is not really an authentication. It represents user confirmation wi
 To create ConfirmAuthentication instance no input from application is required.
 
 _Android:_
-```java
-CMAuthentication userAuth = CMConfirmAuthentication.instance;
+```kotlin
+val userAuth: CMAuthentication = CMConfirmAuthentication.instance
 //or
-CMAuthentication userAuth = new CMConfirmAuthentication();
+val userAuth: CMAuthentication = CMConfirmAuthentication()
 ```
 _iOS:_ 
 ```swift
@@ -74,8 +74,8 @@ In CM SDK, biometrics authentication consists of a few related scenarios. Applic
 To check if biometrics can be used on a particular device, following methods can be used.
 
 On Android:
-```
-new FingerprintPropertiesImpl().canUseFingeprints(context);
+```kotlin
+FingerprintPropertiesImpl().canUseFingerprints(context)
 ```
 It checks:
 * Android 6.0+ (SDK_INT >= M)
@@ -100,17 +100,17 @@ There are 2 ways to activate biometric authentication in CM SDK:
    * start single step scenario, that contains verification of PIN after which it will activate biometric authentication
 
 _Android:_
-```java
+```kotlin
 //1.
-EnumSet<CMAuthenticationMethod> requestedAuthMethods = EnumSet.of(..., CMAuthenticationMethod.Biometrics);
-CMActivation.instance(context).confirm(..., requestedAuthMethods ...);
+val requestedAuthMethods = EnumSet.of(..., CMAuthenticationMethod.Biometrics)
+CMActivation.instance(context).confirm(..., requestedAuthMethods, ...)
  
 //or
  
 //2.
-CMPinAuthentication userAuth = ...;
-CMAccount account = ...;
-account.activateBiometricAuthentication(context, userAuth, listener);
+val userAuth: CMPinAuthentication = ...
+val account: CMAccount = ...
+account.activateBiometricAuthentication(context, userAuth, listener)
 ```
 _iOS:_ 
 ```swift
@@ -131,9 +131,9 @@ account.activateBiometricAuthentication(pinAuth: pinAuth, newMethod: .biometrics
 Deactivation will remove data related to biometric authentication from internal storage.
 
 _Android:_
-```java
-CMAccount account = ...;
-account.deactivateBiometricAuthentication();
+```kotlin
+val account: CMAccount = ...
+account.deactivateBiometricAuthentication()
 ```
 _iOS:_ 
 ```swift
@@ -151,22 +151,24 @@ Usage of BiometricsAuthentication consists of few steps:
 4. pass instance to CM SDK method
 
 _Android:_
-```java
-CMAccount account = ...;
+```kotlin
+val account: CMAccount = ...
+
 // 1.
-boolean activated = account.isFingeprintAuthenticationActivated(context); 
+val activated = account.isFingeprintAuthenticationActivated(context)
+
 // 2.
-CMBiometricAuthentication bioAuth = account.getBiometricAuthentication(context);
- 
+val bioAuth: CMBiometricAuthentication = account.getBiometricAuthentication(context)
+
 // 3.
-BiometricPrompt biometricPrompt = ...
-BiometricPrompt.PromptInfo promptInfo = ...
-BiometricPrompt.CryptoObject cryptoObject = bioAuth.getCryptoObjectForCompatBiometricPrompt(); 
-biometricPrompt.authenticate(promptInfo, cryptoObject);
- 
+val biometricPrompt: BiometricPrompt = ...
+val promptInfo: BiometricPrompt.PromptInfo = ...
+val cryptoObject: BiometricPrompt.CryptoObject = bioAuth.getCryptoObjectForCompatBiometricPrompt()
+biometricPrompt.authenticate(promptInfo, cryptoObject)
+
 // 4.
-CMTransaction trx = ...;
-trx.authorize(..., bioAuth, ...);
+val trx: CMTransaction = ...
+trx.authorize(..., bioAuth, ...)
 ```
 _iOS:_ 
 ```swift
