@@ -1,7 +1,13 @@
+Gradle configuration
+```gradle
+implementation 'com.aheaditec.casemobilesdk:cm-sdk-4:8.0.0'
+```
+
 In order to work properly, CM SDK has to be initialized by calling init method before calling any other method of CM SDK. It will perform some check and will initialize internal fields for later use.
 
 _Android:_ 
 ```kotlin
+// the SDK provides CMExternalConfigHash implementation of the CMExternalConfig interface
 val config: CMExternalConfig = ...
 val logProcessor: CMLogProcessor = ...
 val talsecCertificates: Map<String, TalsecCertificates> = ...
