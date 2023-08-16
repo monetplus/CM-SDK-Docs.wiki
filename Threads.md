@@ -5,7 +5,7 @@ Most of the CM SDK work is slow (in terms of threads) or contains communication 
 Methods in CM SDK (all in iOS and most of them in Android) are designed with callbacks for returning results. Callbacks contain means for passing successful and error result back to application. Asynchronous methods in CM SDK will switch to background thread to do the slow task and switch back to main thread before calling result callback.
 
 ### Android
-Synchronous Java methods are returning positive results. Error states are reported by throwing `CMException` or one of its subclasses.
+Synchronous Java methods are returning positive results. Error states are reported by throwing `CMException` or one of its subclasses (see [[Errors]]).
 
 Synchronous Kotlin methods are returning positive and negative results by `Either` instance.
 
