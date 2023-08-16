@@ -40,16 +40,10 @@ Life of any CASE mobile application has two stages. After installation, it start
 
 In fact, CASE mobile SDK is not one library. To provide more flexibility, it is decoupled to multiple modules (or libraries) with various dependencies.
 
-   * CM SDK Core - underlying utilities for CASE mobile SDK (storage, cryptography, network, other utilities)
-   * CM SDK 4 - main functionality, flow control of CASE processes with API for applications.
-
 There is no need to distinguish between modules in this documentation. Applications rarely use classes or methods, that are not from API of CM SDK 4. Therefore, we refer to CASE mobile SDK as if it was one library.
 
 # <a name="Other Helpful Documentation">Other Helpful Documentation</a>
-```
-- Talsec Certificates:
-https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit
-```
+[Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit)
 
 # <a name="Concepts">Concepts</a>
 
@@ -61,12 +55,15 @@ Following concepts are described:
 
  * [[Initialization and config]]
  * [[Accounts]]
+ * [[Account Types]]
  * [[User authentication]]
  * [[Transactions]]
+ * [[Activation]]
  * [[Deactivation]]
+ * [[Unblocking]]
  * [[Errors]]
- * [[Threads]]
  * [[Logging]]
+ * [[Threads]]
  * [[Other useful stuff]]
 
  # <a name="Versions"></a>
