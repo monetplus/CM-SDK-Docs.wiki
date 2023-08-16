@@ -20,18 +20,22 @@ account.getTransaction(context, trxId, listenerGetTransaction)
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount = ... // get account instance
-account.getPendingTransactions() { error, transactions in /*...*/ }
- 
+let account: Account = ... // get account instance
+
+let requestedTypes: [TransactionType] = ... `business` values depends on application and BE
+account.getPendingTransactions(requestedTypes: requestedTypes) { (result: Swift.Result<[Transaction], CSMError>) in ... }
+
+// or
+
 let trxId: String = ... // get transaction id
-account.getTransactionWithId(transactionId) { error, transaction in /*...*/ }
+account.getTransaction(transactionId: trxId) { (result: Result<Transaction, CSMError>) in ... }
 ```
-There are multiple types of transaction used for various business and internal purposes (e.g. financial transaction, info message). Types are listed in `CMTransaction.Type` and `CSMTransactionType` enums respectively.
+There are multiple types of transaction used for various business and internal purposes (e.g. financial transaction, info message). Types are listed in `CMTransaction.Type` and `TransactionType` enums respectively.
 
 Depending on a type of transaction, it can be further processed. Currently, CM SDK supports 4 operations on transactions:
 
 1. authorize with user authentication.
-2. confirm without authentication.
+2. confirm without user authentication.
 3. reject authentication
 4. acknowledge that user read info message
 
@@ -51,13 +55,15 @@ transaction.reject(context, account, 0, "random msg", listenerReject)
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount = ... // get account instance
-let trx: CSMTransaction = ... // get transaction
+let account: Account = ... // get account instance
+let trx: Transaction = ... // get transaction
 
-CMAuthentication userAuth = ...; // get user authorization instance 
-trx.authorize(with: account, authentication: userAuht) { error in /*...*/
+let userAuth: Authentication = ...; // get user authentication
+trx.authorize(authentication: userAuth, completionHandler: completion)
 
-trx.reject(with: account, rejectionCode: 0, rejectionMessage: "random msg") { error in /*...*/ }
+// or
+
+trx.reject(rejectionCode: 0, rejectionMessage: "random msg",  completionHandler: completion)
 ```
 When one these methods is finished, CASE (upon request from another system) can inform callers about user's decision on how to process operation that initiated transaction in CM. 
 
@@ -78,16 +84,16 @@ val otp: String = account.generateOtp(context, data, userAuth, date, listener)
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount = ... // get account instance
+let account: Account = ... // get account instance
 let data = ... // data for otp generation
 let date = ... // date for otp generation
-CMAuthentication userAuth = ... // get user authorization instance
-let otpCode = try account.generateOtp(from: data, authentication: userAuth, date: date)
+let userAuth: Authentication = ... // get user authentication
+let otpCodeResult: Result<OneTimePassword /* or String*/, CSMError> = account.generateOtpFromData(data: data, authentication: userAuth, date: date)
  ```
 
 ### Check for authentication methods
 
-To offer proper authentication type and related UI to user, application can check, which authentication methods are allowed for particular transaction. Supported methods are listed in CMAuthenticationMethod and CSMAuthenticationMethod enums respectively. 
+To offer proper authentication type and related UI to user, application can check, which authentication methods are allowed for particular transaction. Supported methods are listed in CMAuthenticationMethod and AuthenticationMethod enums respectively. 
 
 _Android:_
 ```kotlin
@@ -99,9 +105,9 @@ val bioAllowed = trx.isAuthenticationAllowed(CMAuthenticationMethod.BIOMETRICS)
 
 _iOS:_ 
 ```swift
-let trx: CSMTransaction = ... // get transaction instance
-let pinAllowed = csmTransaction.isAuthenticationAllowed(method: .pin);
-let noPinAllowed = csmTransaction.isAuthenticationAllowed(method: .noPin);
-let bioAllowed = csmTransaction.isAuthenticationAllowed(method: .biometrics);
+let trx: Transaction = ... // get transaction instance
+let pinAllowed = trx.isAuthenticationAllowed(method: .pin)
+let noPinAllowed = trx.isAuthenticationAllowed(method: .noPin)
+let bioAllowed = trx.isAuthenticationAllowed(method: .face /* of .fingerprint depends on device available biometry*/)
 ```
 
