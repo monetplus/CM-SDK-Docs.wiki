@@ -31,56 +31,69 @@ _Android:_
 ```java
 CMAccountType type = ...; // get account type instance
 CMActivation act = CMActivation.instance(context);
-
+```
+```java
 String nickname = ...; // get nickname from user
 CMInitListener listener = ...;
 act.init(nickname, type, null, listener);
-
+```
+```java
 byte[] pin = ...; // derive value from user pin
 CMPinAuthentication pinAuthentication = CMPinAuthentication.instanceForPin(pin);
 CMUpdateListener listener = ...;
 act.verifyPin(pinAuthentication, listener);
-
+```
+```java
 byte[] password = ...; // derive value from user password
 CMPasswordAuthentication pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password);
 CMUpdateListener listener = ...;
 act.verifyPassword(pwdAuthentication, listener);
-
+```
+```java
 CMRequestSmsCodeListener listener = ...;
 act.requestSmsCode(listener);
-
+```
+```java
 CMVerificationSmsListener listener = ...;
 act.getVerificationSmsText(listener)
-
+```
+```java
 CMUpdateListener listener = ...;
 act.canProceedWithActivation(listener)
-
+```
+```java
 CMUpdateListener listener = ...;
 act.requestActivationTransaction(listener)
-
+```
+```java
 String activationCode = ...; // get activation code from user
 CMVerifyACListener listener = ...;
 act.verifyActivationCode(activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
-
+```
+```java
 String activationCode = ...; // get activation code from user
 byte[] password = ...; // derive value from user password
 CMPasswordAuthentication pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password);
 CMVerifyPasswordWithActivationCodeListener listener = ...;
 act.verifyPasswordWithActivationCode(pwdAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
-
+```
+```java
 String activationCode = ...; // get activation code from user
 byte[] pin = ...; // derive value from user pin
 CMPinAuthentication pinAuthentication = CMPinAuthentication.instanceForPin(pin);
 CMVerifyPinWithActivationCodeListener listener = ...;
 act.verifyPinWithActivationCode(pinAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
-
+```
+```java
 CMCancelActivationListener listener = ...;
 act.cancelActivation(listener)
-
+```
+```java
 String activationCode = ...; // get activation code from user
 CMConfirmListener listener = ...;
 act.confirm(null, activationCode,  CMConstants.ACTIVATION_CODE_TYPE_OTP, EnumSet.of(AuthenticationMethod.PIN, AuthenticationMethod.FINGERPRINT), listener);
-
+```
+```java
 CMFinishListener listener = ...;
 act.finish(cmPinAuthentication, listener);
 ```
