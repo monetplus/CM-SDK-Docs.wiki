@@ -10,7 +10,7 @@ Class that is responsible for activation process is called `Activation`. It has 
 
 Mandatory steps are:
 
-* init - initializes session
+* initiate - initializes session
 * confirm - verifies last part of activation code
 * finish - checks if all generated data are correct and stores them
 
@@ -24,7 +24,8 @@ Optional steps are (can be used between init and finish):
 * verifyPasswordWithActivationCode - verifies two factors simultaneously - external password and activation code 
 * verifyPinWithActivationCode - verifies two factors simultaneously - pin and activation code)
 * cancelActivation - cancels activation process
-* canProceedWithActivation - check is activation can continue if it was waiting for something
+* canProceedWithActivation - check if activation can continue if it was waiting for something
+* establishDeviceSigningKey - generates & attest additional keypair for special form of signature
 
 _Android:_
 ```java
@@ -85,49 +86,58 @@ act.finish(cmPinAuthentication, listener);
 ```
 _iOS:_ 
 ```swift
-CSMAccountConfig accountConfig = CSMAccountConfig(type: "com.case.mobile", networkConfig: networkConfig)
-let act = CSMActivation.instance()
+let accountType = ... // see AccountTypes
+let act = Activation.instance()
  
 let nickname: String = ... // get nickname from user
-act.initiateActivation(nickname: nickname, accountConfig: accountConfig, clientCertConfig: nil) { (result) in /*...*/ }
-
+act.initiateActivation(nickname: nickname, accountType: accountType, clientCertificateConfiguration: nil) { (result) in /*...*/ }
+```
+```swift
+let clientId: String = ... // define value for app
+let appAttestationId: String = ... // define value for app
+act.establishDeviceSigningKey(clientId: clientId, appAttestationId: appAttestationId) { (result) in /*...*/ }
+```
+```swift
 let pin: Data = ... // derive value from user pin
-let pinAuth = CSMPinAuthentication(pin: pin)
-act.verifyPin(pin: pinAuth) { (result) in /*...*/ }
-
-let password: Data = ... // derive value from user password
-let pwdAuth = CSMPasswordAuthentication(password: password)
-act.verifyPassword(password: pwdAuth) { (result) in /*...*/ }
-
+act.verifyPin(pin: pin) { (result) in /*...*/ }
+```
+```swift
+let password: String = ... // derive value from user password
+act.verifyPassword(password: password) { (result) in /*...*/ }
+```
+```swift
 let activationCode: String = ... // get activation code from user
 act.verifyActivationCode(activationCode: activationCode, activationCodeType: ActivationCodeType.acCc) { (result) in /*...*/ }
-
-let password: Data = ... // derive value from user password
-let pwdAuth = CSMPasswordAuthentication(password: password)
+```
+```swift
+let password: String = ... // derive value from user password
 let activationCode: String = ... // get activation code from user
-act.verifyPasswordWithActivationCode(password: pwdAuth, activationCode: activationCode, activationCodeType: ActivationCodeType.acCc) { (result) in /*...*/ }
-
+act.verifyPasswordWithActivationCode(password: password, activationCode: activationCode, activationCodeType: ActivationCodeType.acCc) { (result) in /*...*/ }
+```
+```swift
 let pin: Data = ... // derive value from user pin
-let pinAuth = CSMPinAuthentication(pin: pin)
 let activationCode: String = ... // get activation code from user
-act.verifyPinWithActivationCode(pin: pinAuth, activationCode: activationCode, activationCodeType: ActivationCodeType.acCc) { (result) in /*...*/ }
-
-act.requestSmsCode { (result) in /*...*/ }
-
+act.verifyPinWithActivationCode(pin: pin, activationCode: activationCode, activationCodeType: ActivationCodeType.acCc) { (result) in /*...*/ }
+```
+```swift
+act.requestSmsCode(/*sendOverVoice: true*/) { (result) in /*...*/ }
+```
+```swift
 act.getVerificationSmsText { (result) in /*...*/ }
-
+```
+```swift
 act.canProceedWithActivation { (result) in /*...*/ }
-
+```
+```swift
 act.requestActivationTransaction { (result) in /*...*/ }
-
-act.cancelActivation { (result) in /*...*/ }
-
-let requestedAuthenticationMethods: [CSMAuthenticationMethod] = [.pin]
+```
+```swift
+let requestedAuthenticationMethods: [AuthenticationMethod] = [.pin]
 act.confirm(appId: nil, activationCode: activationCode, activationCodeType: ActivationCodeType.acCc, requestedAuthenticationMethods: requestedAuthenticationMethods) { (result) in /*...*/ }
-
+```
+```swift
 let pin: Data = ... // derive value from user pin
-let pinAuth = CSMPinAuthentication(pin: pin)
-act.finish(pin: pinAuth) { (result) in /*...*/ }
+act.finish(pin: pin) { (result) in /*...*/ }
 ```
 
 ### AppData
