@@ -72,12 +72,8 @@ To check if biometrics can be used on a particular device, following methods can
 
 On Android:
 ```kotlin
-FingerprintPropertiesImpl().canUseFingerprints(context)
+BiometricProperties(context).canAuthenticate() // see other methods for more information
 ```
-It checks:
-* Android 6.0+ (SDK_INT >= M)
-*  hardware available ([isHardwareDetected()](https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager.html#isHardwareDetected()))
-*  enrolled fingerprints ([hasEnrolledFingerprints()](https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager.html#hasEnrolledFingerprints()))
 
 On iOS:
 ```swift
@@ -134,7 +130,7 @@ Deactivation will remove data related to biometric authentication from internal 
 _Android:_
 ```kotlin
 val account: CMAccount = ...
-account.deactivateBiometricAuthentication()
+account.deactivateBiometricAuthentication(context)
 ```
 _iOS:_ 
 ```swift
@@ -156,7 +152,7 @@ _Android:_
 val account: CMAccount = ...
 
 // 1.
-val activated = account.isFingeprintAuthenticationActivated(context)
+val activated = account.isBiometricAuthenticationActivated(context)
 
 // 2.
 val bioAuth: CMBiometricAuthentication = account.getBiometricAuthentication(context)
