@@ -13,6 +13,7 @@ String networkConfigJSON = "{\n" +
         "      \"casemsAuth\":\"https://" + server + "/casems/v4/\"\n" +
         "    }\n" +
         "  }";
+// or create `EndpointSet` instance with 2 URLs.
 CMNetworkConfig network = new CMNetworkConfig(new JSONObject(networkConfigJSON));
 CMAccountType type = new CMAccountType("com.case.mobile", network);
  
