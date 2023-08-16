@@ -16,10 +16,15 @@ try {
 ```
 _iOS - Swift:_ 
 ```swift
-let accounts = CSMAccountsManager.instance().allAccounts()
+let accounts = AccountsManager().all()
 if let account = accounts.first() {
-    ...
+    // use account instance
 }
+
+// or
+
+let codename = // stored account identification value
+AccountsManager().account(codename: codename)
 ```
 
 ### Account
@@ -30,7 +35,7 @@ Methods of account will invoke various single step processes, that have no state
 
 ### PinChange
 
-Generally in CASE, PIN is used as default method of user authentication. To change PIN, user has to complete pin change process. It consists of two steps: verification of old PIN and choosing new PIN. PinChange class has methods for both of them. These steps have to be called in proper order. After a successful completion of second step, user can use the new pin to authenticate himself.
+Generally in CASE, PIN is used as default method of user authentication. To change PIN, user has to complete pin change process. It consists of two steps: verification of old PIN and choosing new PIN. These steps have to be called in proper order. After a successful completion of second step, user can use the new pin to authenticate himself.
 
 _Android:_ 
 ```java
@@ -49,15 +54,17 @@ changePin.step2(newPinAuth, listener2)
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount = ... // get account instance
-let changePin = account.changePin()
-
-let oldPin: Data = ... // derive value from user pin
-let oldPinAuth = CSMPinAuthentication(pin: oldPin)
-changePin.step1(withOldPin: oldPinAuth) { error in /*...*/ }
-
-let newPinData = pin.data(using: .utf8) ?? Data()
-let newPinAuth: CSMPinAuthentication = ...
-changePin.step2(withNewPin: newPinAuth) { error in /*...*/ }
+let account: Account = ... // get account instance
+let oldPin: Data = ... // derive value from user old pin
+account.changePin(oldPin: oldPin) { result in
+   result.map { pinChange in
+      let newPin: Data = ... // derive value from user new pin
+      pinChange.finish(newPin: newPin) { resultNewPin in
+         resultNewPin.map {
+            // handle successfully changed pin
+         }.mapError { error in /*...*/ }
+      }
+   }.mapError { error in /*...*/ }
+}
 ```
 
