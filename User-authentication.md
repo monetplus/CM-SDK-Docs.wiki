@@ -4,9 +4,10 @@ CM SDK supports multiple means for user authentication. Application can use any 
 * [Confirm](#User_authenticationConfirmation) - confirmation without user credentials
 * [Biometrics](#User_authenticationBiometrics) - authentication with user biometrics
 
-In CM SDK different kinds of authentication are abstracted by Authentication interface (resp. protocol). Methods that require a user authentication will need an instance of any Authentication subclass as one of the input parameters. If method requires specific type of user authentication, parameter is of the corresponding type.
+In CM SDK different kinds of authentication are abstracted by Authentication interface/enum. Methods that require a user authentication will need an instance of any Authentication subclass / item of Authentication enum as one of the input parameters.
 
 _Android:_
+If method requires specific type of user authentication, parameter is of the corresponding type.
 ```kotlin
 interface CMAuthentication ...
 class CMPinAuthentication : CMAuthentication ...
@@ -15,17 +16,18 @@ class CMBiometricAuthentication : CMAuthentication ...
 ```
 _iOS:_ 
 ```swift
-protocol CSMAuthentication: NSObjectProtocol ...
-class CSMPinAuthentication: NSObject, CSMAuthentication ...
-class CSMConfirmAuthentication: NSObject, CSMAuthentication ...
-class CSMBiometricAuthentication: NSObject, CSMAuthentication ...
+public enum Authentication {
+   case pin(pin: Data)
+   case confirm
+   case biometrics(prompt: String, biometricType: BiometricType = defaultBiometricType)
+}
 ```
 
 ### <a name="User_authenticationPin">Authentication with PIN</a>
 
 Most basic user authentication in CM SDK is authentication with PIN, or generally, any form of password.
 
-PinAuthentication class is simple wrapper of pin data. From plain value of user's PIN, application should derive some binary data. Anything from simple UTF-8 encoding to more complex derivation like hashing or PBKDF2 is acceptable. These data can be used to create an instance of PinAuthentication class and use as an input to CM SDK methods.
+`PinAuthentication` class and `Authentication.pin` are simple wrappers of pin data. From plain value of user's PIN, application should derive some binary data. Anything from simple UTF-8 encoding to more complex derivation like hashing or PBKDF2 is acceptable. These data can be used to create an instance of `PinAuthentication` class or `Authentication.pin` enum item and use as an input to CM SDK methods.
 
 _Android:_
 ```kotlin
@@ -37,18 +39,15 @@ val userAuth: CMAuthentication = CMPinAuthentication(pinData)
 _iOS:_ 
 ```swift
 let pinData: Data = ...//derive value from user pin
-let userAuth: CSMAuthentication = CSMPinAuthentication.instance(forPin: pinData)
-//or
-let userAuth: CSMAuthentication = CSMPinAuthentication(pin: pinData)
+let userAuth = Authentication.pin(pin: pinData)
 ```
 
 ### <a name="User_authenticationConfirmation">Authentication by confirmation</a>
 
-Confirmation is not really an authentication. It represents user confirmation without authenticating himself. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
-
-To create ConfirmAuthentication instance no input from application is required.
+Confirmation is not really an authentication. It represents user confirmation without authenticating himself. Nevertheless, confirmed transaction is still cryptographically signed on device and verified on server. Security of this kind of authentication is weak, therefore, it is disabled by default. For better user experience, it can be enabled for some types of transactions.
 
 _Android:_
+To create ConfirmAuthentication instance no input from application is required.
 ```kotlin
 val userAuth: CMAuthentication = CMConfirmAuthentication.instance
 //or
@@ -56,18 +55,16 @@ val userAuth: CMAuthentication = CMConfirmAuthentication()
 ```
 _iOS:_ 
 ```swift
-let userAuth: CSMAuthentication = CSMConfirmAuthentication.instance
-//or
-let userAuth: CSMAuthentication = CSMConfirmAuthentication()
+let userAuth = Authentication.confirm
 ```
 
 ### <a name="User_authenticationBiometrics">Authentication with biometrics</a>
 
-The latest version of operating systems support also biometric authentication. CM SDK requires at least one of user's fingerprints to be enrolled in the device. Applications can authenticate user using enrolled fingers.
+The latest version of operating systems support also biometric authentication. CM SDK requires at least one of user's fingerprints (or face on iOS) to be enrolled in the device. Applications can authenticate user using enrolled fingers / face.
 
 CASE is using biometric authentication as one of alternative authentications. Each alternative authentication method has a separate shared secret with CASE server and can be activated only after successful verification of PIN.
 
-In CM SDK, biometrics authentication consists of a few related scenarios. Application can [check](#checkBiometrics) if device supports biometric authentication, [activate](#activateBiometrics) or [deactivate](#deactivateBiometrics) biometrics authentication for particular account and create BiometricsAuthentication instance for methods that consume it.
+In CM SDK, biometrics authentication consists of a few related scenarios. Application can [check](#checkBiometrics) if device supports biometric authentication, [activate](#activateBiometrics) or [deactivate](#deactivateBiometrics) biometrics authentication for particular account and create `BiometricsAuthentication` or `Authentication.biometrics` instance for methods that consume it.
 
 #### <a name="checkBiometrics">Check biometrics support</a>
 
@@ -84,7 +81,10 @@ It checks:
 
 On iOS:
 ```swift
-Utils.hasBiometryEnrolled().
+import CoreUtilities
+
+let deviceBiometrics = DeviceBiometricsFactory.makeDeviceBiometrics()
+deviceBiometrics.hasBiometryEnrolled()
 ```
 It checks:
 * biometry is available ([canEvaluatePolicy](https://developer.apple.com/documentation/localauthentication/lacontext/1514149-canevaluatepolicy) not returning error code LAError.biometryNotAvailable)
@@ -115,15 +115,16 @@ account.activateBiometricAuthentication(context, userAuth, listener)
 _iOS:_ 
 ```swift
 //1.
-let requestedAuthenticationMethods: [CSMAuthenticationMethod] = [..., .biometrics]
-CSMActivation.activationInstance.confirm(..., requestedAuthenticationMethods: requestedAuthMethods, ...)
+let requestedAuthenticationMethods: [AuthenticationMethod] = [..., .face /*or .fingerprint resolved by device hardware i.e. CoreUtilities*/]
+Activation.instance().confirm(..., requestedAuthenticationMethods: requestedAuthenticationMethods, ...)
 
 //or
  
 //2.
-let pinAuth: CSMPinAuthentication = ...
-let account: CSMAccount = ...
-account.activateBiometricAuthentication(pinAuth: pinAuth, newMethod: .biometrics, completionHandler: completion)
+let account: Account = ...
+let pinData: Data = ...
+let biometricType = BiometricType.face //or .fingerprint resolved by device hardware
+account.activateBiometricAuthentication(pin: pinData, biometricType: biometricType, completion: completion)
 ```
 
 #### <a name="deactivateBiometrics">Deactivation for account</a>
@@ -137,17 +138,17 @@ account.deactivateBiometricAuthentication()
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount  = ...
+let account: Account  = ...
 account.deactivateBiometricAuthentication()
 ```
 
 #### Create instance
 
-Usage of BiometricsAuthentication consists of few steps:
+Usage of `BiometricsAuthentication` or `Authentication.biometrics` consists of few steps:
 
 1. Check if account has activated biometric authentication
-2. Create an instance of BiometricsAuthentication
-3. use instance to authenticate user (Android only), see google's documentation of particular api
+2. Create an instance of `BiometricsAuthentication` or `Authentication.biometrics`
+3. use instance to authenticate user (Android only), see google's documentation of particular API
 4. pass instance to CM SDK method
 
 _Android:_
@@ -172,15 +173,15 @@ trx.authorize(..., bioAuth, ...)
 ```
 _iOS:_ 
 ```swift
-let account: CSMAccount  = ...
+let account: Account  = ...
 // 1.
-BOOL activated = account.isBiometricAuthenticationActivated()
+let activated = account.isBiometricAuthenticationActivated()
  
 // 2.
 let prompt: String = ...
-let bioAuth = account.getBiometricAuthentication(prompt: prompt)
+let bioAuth = Authentication.biometrics(prompt: prompt)
  
 // 4.
-let trx: CSMTransaction = ...
-trx.authorize(..., authentication: bioAuth, ...)
+let transaction: Transaction = ...
+transaction.authorize(authentication: bioAuth, completionHandler: completion)
 ```
