@@ -22,11 +22,11 @@ manager.put(type);
 _iOS:_ 
 ```swift
 let server = "test.case.server.com"
-let endpoint = "https://\(host)/casems/v4"
+let endpoint = "https://\(server)/casems/v4"
 let casemsNoAuthUrl = URL(string: endpoint)!
 let casemsAuthUrl = URL(string: endpoint)!
-let networkConfig = CSMNetworkConfig(endpointURLAuth: casemsAuthUrl, endpointURLNoAuth: casemsNoAuthUrl)
-let accountConfig = CSMAccountConfig(type: "com.case.mobile", networkConfig: networkConfig!)
+let networkConfig = NetworkConfig(endpointURLAuth: casemsAuthUrl, endpointURLNoAuth: casemsNoAuthUrl)
+let accountType = AccountType(type: "com.case.mobile", tenant: nil, networkConfig: networkConfig!)
 
-CSMAccountTypeManager.instance().put(accountConfig)
+AccountTypeManager().put(accountType)
 ```
