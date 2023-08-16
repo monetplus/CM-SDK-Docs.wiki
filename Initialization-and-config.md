@@ -1,7 +1,40 @@
+###  Defining dependency
+
+#### Android
 Gradle configuration
 ```gradle
-implementation 'com.aheaditec.casemobilesdk:cm-sdk-4:8.0.0'
+implementation 'com.aheaditec.casemobilesdk:cm-sdk-4'
+implementation 'com.aheaditec.casemobilesdk:cm-sdk-core'
 ```
+
+Dependencies of CM SDK:
+```
+com.aheaditec.talsec:TalsecCertificatesLib
+com.aheaditec.talsec.TalsecAttestation:TalsecAttestation
+com.aheaditec.talsec.security:TalsecSecurity
+com.aheaditec.utils:network
+com.aheaditec.utils:jwe-crypto-lib
+com.madgag.spongycastle:pkix
+com.madgag.spongycastle:core
+org.bitbucket.b_c:jose4j
+```
+
+#### iOS
+Apps can declare dependency on CM SDK either by adding SPM dependency on package containing libraries as binary targets or reference set of xcframeworks.
+```
+TalsecCertificatesFramework
+TalsecAttestation
+Talsec
+CommunicatorFramework
+SecureStorage
+JWECrypto
+CryptoSwift
+ECDHESSwift
+JOSESwift
+CoreUtilities
+```
+
+### Initialization
 
 In order to work properly, CM SDK has to be initialized by calling init method before calling any other method of CM SDK. It will perform some check and will initialize internal fields for later use.
 
@@ -9,17 +42,20 @@ _Android:_
 ```kotlin
 // the SDK provides CMExternalConfigHash implementation of the CMExternalConfig interface
 val config: CMExternalConfig = ...
-val logProcessor: CMLogProcessor = ...
+val logProcessor: CMLogProcessor = ... // implemented interface
 val talsecCertificates: Map<String, TalsecCertificates> = ...
 CMSDKCore.init(context, config, logProcessor, talsecCertificates)
 ```
 _iOS:_ 
 ```swift
-let logger: Loggable = ...
+let logger: Loggable = ... // implemented protocol
 let config: CSMConfigSDK = ...
 let talsecCertificates: [String: TalsecCertificates] = ...
 CASEmobileSDK.initSDK(with: config, talsecCertificatesForTypes: talsecCertificates, logger: logger)
 ```
+For detail about logging see [[Logging]].
+
+When CM SDK is initializing its network components, it reads network configuration from a AccountType and item from `talsecCertificates` map/dictionary (see previous snippets). During this initialization, map/dictionary items are selected using `AccountType.type` value. Therefore `talsecCertificates` map/dictionary passed to `init`/`initSDK` method must contain TalsecCertificate instance for keys matching `type` value of every active AccountType.
 
 ###  Configuration
 
