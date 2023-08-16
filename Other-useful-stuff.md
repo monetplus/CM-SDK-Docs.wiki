@@ -30,81 +30,31 @@ _Don't exclude CM SDK classes:_
 -keepnames class !com.example.app.**, !com.aheaditec.casemobilesdk.** { *; }
 ```
 
-### Forgetful keystore (Android)
-
-On some devices, AKS can be wiped by system (details [here](https://doridori.github.io/android-security-the-forgetful-keystore/#sthash.RrjAPiZj.dpbs)). CM SDK is checking exception during initialization and error codes indicating invalid state of AKS can be returned. App can handle these error codes as follows.
-
-_AKS related error codes:_ 
-```kotlin
-try {
-    val result = CMSDKCore.init(this)
-    Logger.logDebug(TAG, "result = $result")
-
-    when (result) {
-        0 -> {
-        // no error 
-        }
-        
-        CMStorageException.ANDROID_KEYSTORE_LOCKED -> {
-            Logger.logError(TAG, "Keystore locked")
-            startActivity(LockedAksActivity.getStartIntent(this))
-            finish()
-        }
-        
-        CMStorageException.ANDROID_KEYSTORE_WIPED -> {
-            Logger.logError(TAG, "Keystore wiped")
-            startActivity(WipedAksActivity.getStartIntent(this))
-            finish()
-        }
-        
-        else -> {
-            Logger.logError(TAG, "Another error = $result")
-            Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show()
-            finish()
-        }
-    }
-} catch (e: Exception) {
-    Logger.logException(e, true)
-    Toast.makeText(this, R.string.general_error_unable_to_start, Toast.LENGTH_LONG).show()
-    finish()
-}
-
-```
-
-Intent for unlock dialog.
-
-_Unlock AKS Intent:_ 
-```kotlin
-val intent = Intent("com.android.credentials.UNLOCK").apply {
-    flags = Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK
-}
-
-startActivity(intent)
-finish()
-```
-
-_Account's data integrity_
+### Account's data integrity
 
 To handle case, when app is returning to foreground after AKS was wiped by the system, `CMAccount` has `checkDataIntegrity()` method. Application should call this method in `onResume()` method of activities that are using account's data or calling network services.
 
 ### iOS persistent keychain
 
-Data from iOS keychain will not be deleted after app is uninstalled from device (details [here](https://forums.developer.apple.com/thread/36442)). Use flag in user defaults to deactivate all accounts.
+Data from iOS keychain will **not** be deleted after app is uninstalled from device (details [here](https://forums.developer.apple.com/thread/36442)). Apps can use feature of CoreUtilities to detect & react to this behaviour (i.e. deactivate all accounts).
 
 _Check for first run:_ 
-```ObjC
-if UserDefaults.standard.value(forKey: "FirstRun") == nil {
-    for account: CSMAccount in CSMAccountsManager.instance().allAccounts() {
-        account.deactivateOffline()
-    }
-     
-    let configManager = CSMAccountTypeManager.instance()
+```Swift
+import CoreUtilities
+
+guard case .success(.common) = StartState.getActual(groupName: nil) else {
+    AccountsManager().all().forEach({ $0.deactivateOffline() })
+
+    let configManager = AccountTypeManager()
     for accountType: String in configManager.allTypes() {
-        configManager.removeConfig(forType: accountType)
+        configManager.remove(type: accountType)
     }
-     
-    UserDefaults.standard.set("1strun", forKey: "FirstRun")
-    UserDefaults.standard.synchronize()
+
+    CSMUtils.resetKeychain()
+
+    StartState.reinit(groupName: nil).mapError { ... // Handle error }
 }
+
+// Continue with normal application run
 ```
 
