@@ -79,6 +79,12 @@ Property's key | Property's description | Property's value data type | Support (
 `CMSDK.Config.Network.Timeout.Response` | controls network timeout for  communication | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (120) | active
 `CMSDK.Config.Network.ServerIsMock` | controls behavior used to communicate with mock server | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
 
+_Android:_ 
+CMExternalConfigHash class can be used to pass values to `init` methods.
+
+_iOS:_ 
+CSMConfigSDK class can be created from various plist files and then used to pass values to `initSDK` method.
+
 ### <a name="Build_config">Build config</a>
 
 Values of this configuration are hard-coded into the library during the build process. It contains:
