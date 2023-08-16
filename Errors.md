@@ -1,4 +1,4 @@
-Since there are different approaches to errors, exceptions and callbacks used in Android (Java) and iOS (objC, swift), CM SDK has to have different methods to communicate that something went wrong in particular method.
+Since there are different approaches to errors, exceptions and callbacks used in Android (Java, Kotlin) and iOS (ObjC, Swift), CM SDK has to have different methods to communicate that something went wrong in particular method.
 
 ### Android
 
@@ -12,8 +12,6 @@ Every listener interface for asynchronous methods has exception parameter in fai
 
 An iOS version of CM SDK is reporting error states to application using errors.
  
- Swift methods are returning errors defined in CSMError enum. Each enum item has associated values that contains error code. Error codes are defined in respective enum for each item. Other associated values are message with description of failure and underlying error that caused failure.
+Swift methods are returning instance of Result with failure defined as CSMError enum. Each enum item has associated values that contains error code. Error codes are defined in respective enum for each item. Other associated values are message with description of failure and underlying error that caused failure.
 
-ObjC methods are returning instances of `NSError` with code and domain. CM SDK is using custom domains defined in `CSMConstants.h`. Enums defined in swift are used as error codes for NSError. NSErrors returned from CM SDK may contain error, that caused the problem in userInfo dictionary under `NSUnderlyingErrorKey` key.
-
-Every asynchronous method from CM SDK requires completion block as last parameter. One of parameters for these completion blocks is Swift.Result with CSMError or NSError in ObjC. Caller should check this error before processing other results of particular method.
+Every asynchronous method from CM SDK requires completion block as last parameter. Completion blocks accepts Swift.Result with CSMError as parameter.
