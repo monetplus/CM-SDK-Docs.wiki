@@ -19,7 +19,7 @@
 
 # <a name="Preface">Preface</a>
 
-[CASE](http://www.casemobile.cz/) is solution from [Monet+](https://www.monetplus.cz/) that is used for client authentication and authorization of some operations. Whole solution is fairly complex and full description is out of scope of this document. However, CASE is supporting multiple methods of authentication and authorization. One of them is called CASE mobile. Essentially it is an application for mobile phones.
+CASE is solution from [Monet+](https://www.monetplus.cz/) that is used for client authentication and authorization of some operations. Whole solution is fairly complex and full description is out of scope of this document. However, CASE is supporting multiple methods of authentication and authorization. One of them is called CASE mobile. Essentially it is an application for mobile phones.
 
 Only basic concepts used in CASE mobile applications are explained here. All CASE mobile applications have some common functionality. CASE mobile SDK is library that is encapsulating these common features. This document describes how to utilize them to programmers advantage. After reading this document, reader should be able to use CM SDK and build his own CASE mobile application.
 
