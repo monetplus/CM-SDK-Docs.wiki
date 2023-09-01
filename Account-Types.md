@@ -4,21 +4,21 @@ By running activation multiple times, several accounts will be created. Every ac
 
 Application can use `AccountTypeManager` to get instances of existing types, or store modified configuration for existing account type.
 
-_Android:_
-```java
-String server = "test.case.server.com";
-String networkConfigJSON = "{\n" +
-        "    \"endpoints\":{\n" +
-        "      \"casemsNoAuth\":\"https://" + server + "/casems/v4/\",\n" +
-        "      \"casemsAuth\":\"https://" + server + "/casems/v4/\"\n" +
-        "    }\n" +
-        "  }";
-// or create `EndpointSet` instance with 2 URLs.
-CMNetworkConfig network = new CMNetworkConfig(new JSONObject(networkConfigJSON));
-CMAccountType type = new CMAccountType("com.case.mobile", network);
- 
-CMAccountTypeManager manager = new CMAccountTypeManager(context);
-manager.put(type);
+```kotlin
+val server = "test.case.server.com"
+val networkConfigJSON = """
+    {
+        "endpoints": {
+            "casemsNoAuth":"https://$server/casems/v4/",
+            "casemsAuth":"https://$server/casems/v4/"
+        }
+    }
+"""
+val network = CMNetworkConfig(JSONObject(networkConfigJSON))
+val type = CMAccountType("com.case.mobile", network)
+
+val manager = CMAccountTypeManager(context)
+manager.put(type)
 ```
 _iOS:_ 
 ```swift

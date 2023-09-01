@@ -5,14 +5,15 @@ Account represents enrolled identity of a user. Every successful [[activation|Ac
 Application should use `AccountsManager` class to get an instance of an account. It has several methods for retrieving 
 accounts.
 
-_Android:_ 
-```java
+_Android:_
+```kotlin
 try {
-    val accounts: Array<CMAccount> = CMAccountsManager.instance(context).getAll()
-    val account: CMAccount = accounts[0]
+    val accounts = CMAccountsManager.instance(context).getAll()
+    val account = accounts[0]
 } catch (e: CMStorageException) {
     // handle failure
 }
+
 ```
 _iOS - Swift:_ 
 ```swift

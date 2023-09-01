@@ -28,74 +28,74 @@ Optional steps are (can be used between init and finish):
 * establishDeviceSigningKey - generates & attest additional keypair for special form of signature
 
 _Android:_
-```java
-CMAccountType type = ...; // get account type instance
-CMActivation act = CMActivation.instance(context);
+```kotlin
+val type: CMAccountType = ... // get account type instance
+val act = CMActivation.instance(context)
 ```
-```java
-String nickname = ...; // get nickname from user
-CMInitListener listener = ...;
-act.init(nickname, type, null, listener);
+```kotlin
+val nickname: String = ... // get nickname from user
+val listener: CMInitListener = ...
+act.init(nickname, type, null, listener)
 ```
-```java
-byte[] pin = ...; // derive value from user pin
-CMPinAuthentication pinAuthentication = CMPinAuthentication.instanceForPin(pin);
-CMUpdateListener listener = ...;
-act.verifyPin(pinAuthentication, listener);
+```kotlin
+val pin: ByteArray = ... // derive value from user pin
+val pinAuthentication = CMPinAuthentication.instanceForPin(pin)
+val listener: CMUpdateListener = ...
+act.verifyPin(pinAuthentication, listener)
 ```
-```java
-byte[] password = ...; // derive value from user password
-CMPasswordAuthentication pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password);
-CMUpdateListener listener = ...;
-act.verifyPassword(pwdAuthentication, listener);
+```kotlin
+val password: ByteArray = ... // derive value from user password
+val pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password)
+val listener: CMUpdateListener = ...
+act.verifyPassword(pwdAuthentication, listener)
 ```
-```java
-CMRequestSmsCodeListener listener = ...;
-act.requestSmsCode(listener);
+```kotlin
+val listener: CMRequestSmsCodeListener = ...
+act.requestSmsCode(listener)
 ```
-```java
-CMVerificationSmsListener listener = ...;
+```kotlin
+val listener: CMVerificationSmsListener = ...
 act.getVerificationSmsText(listener)
 ```
-```java
-CMUpdateListener listener = ...;
+```kotlin
+val listener: CMUpdateListener = ...
 act.canProceedWithActivation(listener)
 ```
-```java
-CMUpdateListener listener = ...;
+```kotlin
+val listener: CMUpdateListener = ...
 act.requestActivationTransaction(listener)
 ```
-```java
-String activationCode = ...; // get activation code from user
-CMVerifyACListener listener = ...;
-act.verifyActivationCode(activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
+```kotlin
+val activationCode: String = ... // get activation code from user
+val listener: CMVerifyACListener = ...
+act.verifyActivationCode(activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener)
 ```
-```java
-String activationCode = ...; // get activation code from user
-byte[] password = ...; // derive value from user password
-CMPasswordAuthentication pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password);
-CMVerifyPasswordWithActivationCodeListener listener = ...;
-act.verifyPasswordWithActivationCode(pwdAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
+```kotlin
+val activationCode: String = ... // get activation code from user
+val password: ByteArray = ... // derive value from user password
+val pwdAuthentication = CMPasswordAuthentication.instanceForPassword(password)
+val listener: CMVerifyPasswordWithActivationCodeListener = ...
+act.verifyPasswordWithActivationCode(pwdAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener)
 ```
-```java
-String activationCode = ...; // get activation code from user
-byte[] pin = ...; // derive value from user pin
-CMPinAuthentication pinAuthentication = CMPinAuthentication.instanceForPin(pin);
-CMVerifyPinWithActivationCodeListener listener = ...;
-act.verifyPinWithActivationCode(pinAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener);
+```kotlin
+val activationCode: String = ... // get activation code from user
+val pin: ByteArray = ... // derive value from user pin
+val pinAuthentication = CMPinAuthentication.instanceForPin(pin)
+val listener: CMVerifyPinWithActivationCodeListener = ...
+act.verifyPinWithActivationCode(pinAuthentication, activationCode, CMConstants.ACTIVATION_CODE_TYPE_AC_CC, listener)
 ```
-```java
-CMCancelActivationListener listener = ...;
+```kotlin
+val listener: CMCancelActivationListener = ...
 act.cancelActivation(listener)
 ```
-```java
-String activationCode = ...; // get activation code from user
-CMConfirmListener listener = ...;
-act.confirm(null, activationCode,  CMConstants.ACTIVATION_CODE_TYPE_OTP, EnumSet.of(AuthenticationMethod.PIN, AuthenticationMethod.FINGERPRINT), listener);
+```kotlin
+val activationCode: String = ... // get activation code from user
+val listener: CMConfirmListener = ...
+act.confirm(null, activationCode,  CMConstants.ACTIVATION_CODE_TYPE_OTP, EnumSet.of(AuthenticationMethod.PIN, AuthenticationMethod.FINGERPRINT), listener)
 ```
-```java
-CMFinishListener listener = ...;
-act.finish(cmPinAuthentication, listener);
+```kotlin
+val listener: CMFinishListener = ...
+act.finish(cmPinAuthentication, listener)
 ```
 _iOS:_ 
 ```swift
