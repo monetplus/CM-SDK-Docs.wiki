@@ -31,3 +31,5 @@ let accountType = AccountType(type: "com.case.mobile", tenant: nil, networkConfi
 
 AccountTypeManager().put(accountType)
 ```
+
+Next up: [[User authentication]]

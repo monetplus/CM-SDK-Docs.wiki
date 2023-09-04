@@ -22,3 +22,5 @@ account.deactivateOnline(applicationId: nil, forceDeactivation: true) { error in
 
 account.deactivateOffline()
 ```
+
+Let's move on to [[Unblocking]]

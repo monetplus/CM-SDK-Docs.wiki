@@ -25,12 +25,12 @@ Only basic concepts used in CASE mobile applications are explained here. All CAS
 
 # <a name="Dictionary">Dictionary</a>
 
-Term | Description
---- | ---
-SDK | Software Development Kit, library
-CM | CASE mobile
-CM SDK | CASE mobile SDK
-OS | operating system (etc. Android, iOS)
+| Term  | Description |
+|-------| --- |
+| SDK   | Software Development Kit, library |
+| CM    | CASE mobile |
+| CM SDK | CASE mobile SDK |
+| OS    | operating system (etc. Android, iOS) |
 
 # <a name="HighLD">High level description</a>
 
@@ -42,8 +42,10 @@ In fact, CASE mobile SDK is not one library. To provide more flexibility, it is 
 
 There is no need to distinguish between modules in this documentation. Applications rarely use classes or methods, that are not from API of CM SDK. Therefore, we refer to CASE mobile SDK as if it was one library.
 
-# <a name="Other Helpful Documentation">Other Helpful Documentation</a>
-[Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit)
+# <a name="Talsec Certificates">TalsecCertificates</a>
+Talsec Certificates is an SDK for managing endpoint service certificates on Android and iOS. It emphasizes certificate pinning to protect against attacks like Man in the Middle and DNS spoofing. Traditional methods require app updates for certificate changes, but TalsecCertificates offers dynamic endpoint certificate updates, enhancing practicality.
+
+Talsec Certificates documentation: [Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit)
 
 # <a name="Concepts">Concepts</a>
 

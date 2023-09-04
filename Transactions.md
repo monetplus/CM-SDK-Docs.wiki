@@ -111,3 +111,4 @@ let noPinAllowed = trx.isAuthenticationAllowed(method: .noPin)
 let bioAllowed = trx.isAuthenticationAllowed(method: .face /* of .fingerprint depends on device available biometry*/)
 ```
 
+Let's move on to [[Activation]]

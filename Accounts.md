@@ -68,4 +68,4 @@ account.changePin(oldPin: oldPin) { result in
    }.mapError { error in /*...*/ }
 }
 ```
-
+Continue to [[Account Types]]

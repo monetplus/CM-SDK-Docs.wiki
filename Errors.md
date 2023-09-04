@@ -15,3 +15,5 @@ An iOS version of CM SDK is reporting error states to application using errors.
 Swift methods are returning instance of Result with failure defined as CSMError enum. Each enum item has associated values that contains error code. Error codes are defined in respective enum for each item. Other associated values are message with description of failure and underlying error that caused failure.
 
 Every asynchronous method from CM SDK requires completion block as last parameter. Completion blocks accepts Swift.Result with CSMError as parameter.
+
+Continue to [[Logging]]

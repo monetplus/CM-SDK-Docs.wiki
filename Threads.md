@@ -15,3 +15,5 @@ Asynchronous Java methods require instance of listener interface as parameter. I
 Synchronous Swift methods are returning positive and negative results by `Result` instance.
 
 Asynchronous Swift methods require completion block as parameter. Completion block accepts `Result` instance, which is used for passing results back to caller.
+
+Possibly helpful information: [[Other useful stuff]]

@@ -19,3 +19,5 @@ let nickname: String = ... // get nickname from user or storage
 act.initiateUnblocking(account: account, nickname: nickname) { (result) in /*...*/ }
 // proceed with other activation methods
 ```
+
+What [[Errors]] can occur

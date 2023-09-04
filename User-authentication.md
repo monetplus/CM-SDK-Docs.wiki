@@ -138,6 +138,10 @@ let account: Account  = ...
 account.deactivateBiometricAuthentication()
 ```
 
+#### Wipe
+
+Wiping will replace users data with random data.
+
 #### Create instance
 
 Usage of `BiometricsAuthentication` or `Authentication.biometrics` consists of few steps:
@@ -181,3 +185,5 @@ let bioAuth = Authentication.biometrics(prompt: prompt)
 let transaction: Transaction = ...
 transaction.authorize(authentication: bioAuth, completionHandler: completion)
 ```
+
+Continue to [[Transactions]]

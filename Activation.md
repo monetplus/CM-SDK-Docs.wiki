@@ -155,3 +155,5 @@ act.finish(pin: pin) { (result) in /*...*/ }
 
 ### AppData
 In few cases, there is an `appData` parameter in method or in callback method. It is used to transfer data - not related to activation of an account, but required by application - from server to application.
+
+Continue to [[Deactivation]]

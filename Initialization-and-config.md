@@ -7,16 +7,16 @@ implementation 'com.aheaditec.casemobilesdk:cm-sdk-4'
 implementation 'com.aheaditec.casemobilesdk:cm-sdk-core'
 ```
 
-Dependencies of CM SDK:
+Dependencies of CM SDK and their currently used versions:
 ```
-com.aheaditec.talsec:TalsecCertificatesLib
-com.aheaditec.talsec.TalsecAttestation:TalsecAttestation
-com.aheaditec.talsec.security:TalsecSecurity
-com.aheaditec.utils:network
-com.aheaditec.utils:jwe-crypto-lib
-com.madgag.spongycastle:pkix
-com.madgag.spongycastle:core
-org.bitbucket.b_c:jose4j
+com.aheaditec.talsec:TalsecCertificatesLib:6.0.0
+com.aheaditec.talsec.TalsecAttestation:TalsecAttestation:2.0.1
+com.aheaditec.talsec.security:TalsecSecurity:1.4.11_LR
+com.aheaditec.utils:network:6.0.3
+com.aheaditec.utils:jwe-crypto-lib:1.0.4
+com.madgag.spongycastle:pkix:1.51.0.0
+com.madgag.spongycastle:core:1.51.0.0
+org.bitbucket.b_c:jose4j:0.9.2
 ```
 
 #### iOS
@@ -95,3 +95,4 @@ USE_NATIVE_PBKDF2 | controls usage of native derivation function | boolean | ![]
 LOG_CRYPTO_DATA | controls logging of debug crypto values	 | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
 KDF_MODE | controls reaction to positive root check		 | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (1) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/notOK.png) (-) | active
 
+Now lets move on to [[Accounts]]
