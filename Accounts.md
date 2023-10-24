@@ -1,4 +1,4 @@
-Account represents enrolled identity of a user. Every successful [[activation|(De)Activation]] will create a new account in CM SDK. Data associated with each account are stored in internal storage of CM SDK.
+Account represents enrolled identity of a user. Every successful [[activation|Activation]] will create a new account in CM SDK. Data associated with each account are stored in internal storage of CM SDK.
 
 ### AccountsManager
 
@@ -29,7 +29,7 @@ AccountsManager().account(codename: codename)
 
 ### Account
 
-By using instance of account, application can communicate with CASE server. Application can use account, for example, to download waiting transactions, generate OTP, update client certificate, get value of various properties, or ping the CASE server. With the few exceptions, every method of account will result in some network communication. As noted in section [Threads](Home#Threads), these methods use listeners resp. completion blocks to pass results to the caller.
+By using instance of account, application can communicate with CASE server. Application can use account, for example, to download waiting transactions, generate OTP, update client certificate, get value of various properties, or ping the CASE server. With the few exceptions, every method of account will result in some network communication. As noted in section [[Threads|Threads]], these methods use listeners resp. completion blocks to pass results to the caller.
 
 Methods of account will invoke various single step processes, that have no state and simply have input and output. Only exception of this rule is `changePin()` method which is explained in next section.
 
