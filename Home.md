@@ -45,7 +45,7 @@ There is no need to distinguish between modules in this documentation. Applicati
 # <a name="Talsec Certificates">TalsecCertificates</a>
 Talsec Certificates is an SDK for managing endpoint service certificates on Android and iOS. It emphasizes certificate pinning to protect against attacks like Man in the Middle and DNS spoofing. Traditional methods require app updates for certificate changes, but TalsecCertificates offers dynamic endpoint certificate updates, enhancing practicality.
 
-Talsec Certificates documentation: [Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit)
+Talsec Certificates documentation: [Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit). Integration to application is described in chapter 3.
 
 In [[Initialization and config#initialization]] is described how are TalsecCertificates instances paired with Account & AccountType in CM SDK.
 
