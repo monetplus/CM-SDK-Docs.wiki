@@ -70,14 +70,14 @@ Values of this configuration are optionally passed to CM SDK during initializati
 
 Supported configuration values are summarized in the following table.
 
-Property's key | Property's description | Property's value data type | Support (default value) Android | Support (default value) iOS | Status
+Property's key | Property's description | Property's value data type | Default value Android/iOS | Recommended value | Note
 --- | --- | ---|---|---|---
-`CMSDK.Config.Crypto.Scheme.Version` | controls used crypto scheme | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | reserved for future use
-`CMSDK.Config.Crypto.Flags.UseFingerprintForShortFlags` | controls usage of second bit of threat flags | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
-`CMSDK.Config.Storage.Version` | controls version of internal storages collection | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | reserved for future use
-`CMSDK.Config.Network.Timeout.Request` | controls network timeout for connection | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (10) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (20) | active
-`CMSDK.Config.Network.Timeout.Response` | controls network timeout for  communication | integer | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (0) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (120) | active
-`CMSDK.Config.Network.ServerIsMock` | controls behavior used to communicate with mock server | boolean | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | ![](https://github.com/monetplus/CM-SDK-Docs/blob/master/Docs/image/OK.png) (false) | active
+`CMSDK.Config.Crypto.Scheme.Version` | controls used crypto scheme | integer |  0 | default | reserved for future use
+`CMSDK.Config.Crypto.Flags.UseFingerprintForShortFlags` | controls usage of second bit of threat flags, required if application is using biometric authenticatin | boolean |  false |  true |
+`CMSDK.Config.Storage.Version` | controls version of internal storages collection | integer | 0 |  default | reserved for future use
+`CMSDK.Config.Network.Timeout.Request` | controls network timeout for connection | integer |  10/20 | default |
+`CMSDK.Config.Network.Timeout.Response` | controls network timeout for  communication | integer |  0/120 |  default |
+`CMSDK.Config.Network.ServerIsMock` | controls behavior used to communicate with mock server | boolean |  false |  default |
 
 _Android:_ 
 CMExternalConfigHash class can be used to pass values to `init` methods.
