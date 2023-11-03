@@ -47,6 +47,8 @@ Talsec Certificates is an SDK for managing endpoint service certificates on Andr
 
 Talsec Certificates documentation: [Talsec Certificates](https://docs.google.com/document/d/12ojGXPJwZkM6NYCG9to6jHk_pbKO0cMKIXI6VramJaE/edit)
 
+In [[Initialization and config#initialization]] is described how are TalsecCertificates instances paired with Account & AccountType in CM SDK.
+
 # <a name="Concepts">Concepts</a>
 
 Following subsections will explain ideas behind different parts and concepts of CM SDK. Only general principles are explained here. Low level information (like description of method inputs and outputs) are out of scope of this documentation. For details check corresponding javadoc and swiftdoc.
