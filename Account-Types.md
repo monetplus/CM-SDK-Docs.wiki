@@ -1,6 +1,8 @@
 ### Account type
 
-By running activation multiple times, several accounts will be created. Every account has some type. Accounts with the same type share network configuration.
+CM SDK can contain multiple activated Accounts in same application. By running activation multiple times, several accounts will be created. Every account has some type. Activated accounts can be organized in groups, which are called AccountTypes.
+
+AccountType contains unique identification - type, backend endpoints and tenant identification. Accounts with the same AccountType share their configuration.
 
 Application can use `AccountTypeManager` to get instances of existing types, or store modified configuration for existing account type.
 
